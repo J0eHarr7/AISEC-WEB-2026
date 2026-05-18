@@ -1,0 +1,74 @@
+version: "3.9"
+
+services:
+  # ─── TryHackJoe Platform (THE VULNERABLE ONE) ───────────────────────
+  tryhackjoe:
+    build:
+      context: ./platform
+      dockerfile: Dockerfile
+    container_name: tryhackjoe-platform
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - JWT_SECRET=superSecretJWTkey2025!
+      - SESSION_SECRET=sessionSecret2025!
+      - FLAG_PATH=/home/joe/.secret/.flag.txt
+    volumes:
+      - flag_vol:/home/joe/.secret:ro
+    networks:
+      - ctf-net
+    restart: unless-stopped
+
+  # ─── CVE Lab Container ───────────────────────────────────────────────
+  react2shell-lab:
+    build:
+      context: ./joeblog
+      dockerfile: Dockerfile
+    container_name: react2shell-lab
+    ports:
+      - "4000:4000"
+    environment:
+      - PORT=4000
+    networks:
+      - ctf-net
+    volumes:
+      - flag_vol_2:/root/.very/.secret/.to/.find:ro
+    restart: unless-stopped
+
+  # ─── Flag initializer (writes the flag then exits) ───────────────────
+  flag-init:
+    image: alpine:3.19
+    container_name: flag-init
+    volumes:
+      - flag_vol:/home/joe/.secret
+    command: >
+      sh -c "
+        mkdir -p /home/joe/.secret &&
+        echo 'AISEC{w4kh4_3rgt1_chwiya_wlkn_tb4rklah_3lik}' > /home/joe/.secret/.flag.txt &&
+        chmod 600 /home/joe/.secret/.flag.txt &&
+        echo '[+] Flag planted.'
+      "
+    restart: "no"
+
+  flag-init-2:
+    image: alpine:3.19
+    container_name: flag-init-2
+    volumes:
+      - flag_vol_2:/root/.very/.secret/.to/.find
+    command: >
+      sh -c "
+        mkdir -p /root/.very/.secret/.to/.find &&
+        echo 'THJ{3xpr_3v4l_RCE_1s_r3al_4nd_y0u_f0und_1t}' > /root/.very/.secret/.to/.find/.flag.txt &&
+        chmod 600 /root/.very/.secret/.to/.find/.flag.txt &&
+        echo '[+] Flag planted.'
+      "
+    restart: "no"
+
+volumes:
+  flag_vol:
+  flag_vol_2:
+
+networks:
+  ctf-net:
+    driver: bridge

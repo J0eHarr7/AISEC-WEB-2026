@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Nobility Archives — Login</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body class="login-body">
+
+<div class="login-container">
+    <div class="login-crest">🧛</div>
+    <h1 class="login-title">Nobility Archives</h1>
+    <p class="login-subtitle">Present your credentials to gain entry.</p>
+
+    <div id="login-error" class="alert alert-error" style="display:none;"></div>
+    <div id="login-success" class="alert alert-success" style="display:none;"></div>
+
+    <div class="login-form">
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="username" placeholder="Enter your identity" autocomplete="off"/>
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="password" placeholder="••••••••"/>
+        </div>
+        <button class="btn btn-primary" onclick="doLogin()">Enter the Archives</button>
+    </div>
+
+    <div class="login-hints">
+        <details>
+            <summary>🗝️ Known access credentials (public information)</summary>
+            <ul>
+                <li><code>guest</code> / <code>letmein</code> — Visitor</li>
+            </ul>
+            <p><em>The Nobility Admin account has no known credentials. It is said only the Lord D himself may access that level...</em></p>
+        </details>
+    </div>
+
+</div>
+
+<script>
+async function doLogin() {
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+    const errDiv = document.getElementById('login-error');
+    const okDiv = document.getElementById('login-success');
+    errDiv.style.display = 'none';
+    okDiv.style.display = 'none';
+
+    try {
+        const res = await fetch('/api/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, password })
+        });
+        const data = await res.json();
+
+        if (res.ok) {
+            // Store token in cookie for browser-based navigation
+            document.cookie = `nobility_token=${data.token}; path=/; SameSite=Strict`;
+            okDiv.textContent = `Welcome, ${data.username} [${data.role}]. Redirecting...`;
+            okDiv.style.display = 'block';
+            setTimeout(() => window.location.href = '/profile', 1200);
+        } else {
+            errDiv.textContent = data.error || 'Authentication failed.';
+            errDiv.style.display = 'block';
+        }
+    } catch (e) {
+        errDiv.textContent = 'Connection error: ' + e.message;
+        errDiv.style.display = 'block';
+    }
+}
+
+document.addEventListener('keydown', e => {
+    if (e.key === 'Enter') doLogin();
+});
+</script>
+</body>
+</html>

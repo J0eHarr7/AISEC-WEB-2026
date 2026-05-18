@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<body>
+
+<nav th:fragment="navbar" class="navbar">
+    <div class="nav-brand">
+        <span class="nav-crest">🧛</span>
+        <a href="/" class="nav-title">The Nobility Archives</a>
+    </div>
+    <div class="nav-links">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/lore/hunters" class="nav-link">Hunters</a>
+        <a href="/lore/nobility" class="nav-link">The Nobility</a>
+        <span th:if="${authenticated}">
+            <a href="/archives" class="nav-link">Archives</a>
+            <a href="/profile" class="nav-link">Profile</a>
+            <a th:if="${currentUser?.admin}" href="/admin" class="nav-link nav-admin">⚔ Admin</a>
+            <a href="#" class="nav-link" onclick="logout()">Logout</a>
+        </span>
+        <span th:unless="${authenticated}">
+            <a href="/login" class="nav-link nav-login">Login</a>
+        </span>
+    </div>
+</nav>
+
+<script th:fragment="navbarScript">
+function logout() {
+    document.cookie = 'nobility_token=; Max-Age=0; path=/';
+    window.location.href = '/login';
+}
+</script>
+
+</body>
+</html>

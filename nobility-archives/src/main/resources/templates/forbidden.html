@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Nobility Archives — Access Denied</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-brand">
+        <span class="nav-crest">🧛</span>
+        <a href="/" class="nav-title">The Nobility Archives</a>
+    </div>
+    <div class="nav-links">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/profile" class="nav-link">Profile</a>
+    </div>
+</nav>
+<main class="container">
+    <section class="card card-forbidden">
+        <div class="forbidden-icon">⛔</div>
+        <h2>Access Denied</h2>
+        <p th:text="${error}">You do not have the clearance to enter this chamber.</p>
+        <a href="/" class="btn btn-primary">Return to the Archives</a>
+    </section>
+</main>
+<footer class="footer">
+    <p>Nobility Archives</p>
+</footer>
+</body>
+</html>

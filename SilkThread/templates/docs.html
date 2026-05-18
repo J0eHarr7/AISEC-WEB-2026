@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SilkThread AI — Developer Documentation</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #07080c;
+            --bg-secondary: #0d0f16;
+            --bg-card: #111420;
+            --bg-code: #0c0e15;
+            --accent: #00e5a0;
+            --accent-dim: #00e5a010;
+            --accent-glow: #00e5a040;
+            --purple: #6c3bff;
+            --purple-dim: #6c3bff15;
+            --text-primary: #e8ecf4;
+            --text-secondary: #6b7394;
+            --text-muted: #3d4463;
+            --border: #1a1e30;
+            --danger: #ff3366;
+            --warn: #ffaa00;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--bg-primary); color: var(--text-primary); font-family: 'Outfit', sans-serif; line-height: 1.7; }
+        .layout { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+        .sidebar { background: var(--bg-secondary); border-right: 1px solid var(--border); padding: 1.5rem; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+        .sidebar-logo { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 1rem; color: var(--accent); text-decoration: none; display: block; margin-bottom: 0.3rem; }
+        .sidebar-version { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: var(--text-muted); margin-bottom: 2rem; }
+        .sidebar h4 { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin: 1.5rem 0 0.5rem; }
+        .sidebar a { display: block; padding: 0.35rem 0.8rem; color: var(--text-secondary); text-decoration: none; font-size: 0.85rem; border-radius: 6px; transition: all 0.15s; }
+        .sidebar a:hover { background: var(--bg-card); color: var(--text-primary); }
+        .sidebar a.active { background: var(--accent-dim); color: var(--accent); border-left: 2px solid var(--accent); }
+        .tier-badge { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.55rem; padding: 0.1rem 0.4rem; border-radius: 3px; margin-left: 0.3rem; vertical-align: middle; }
+        .tier-enterprise { background: var(--purple-dim); color: var(--purple); }
+        .tier-free { background: var(--accent-dim); color: var(--accent); }
+        .content { max-width: 820px; padding: 3rem 4rem; }
+        .content h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 0.5rem; }
+        .content h2 { font-size: 1.4rem; font-weight: 700; margin: 3rem 0 1rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+        .content h3 { font-size: 1.1rem; font-weight: 600; margin: 2rem 0 0.8rem; color: var(--accent); }
+        .content p { color: var(--text-secondary); margin-bottom: 1rem; }
+        .content strong { color: var(--text-primary); }
+        .endpoint-badge { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 4px; margin-right: 0.5rem; }
+        .method-post { background: #1a3a2a; color: #4ade80; }
+        .endpoint-path { font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; color: var(--text-primary); }
+        pre { background: var(--bg-code); border: 1px solid var(--border); border-radius: 8px; padding: 1.2rem; margin: 1rem 0 1.5rem; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; line-height: 1.7; }
+        code { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; }
+        p code, li code { background: var(--bg-card); border: 1px solid var(--border); padding: 0.15rem 0.4rem; border-radius: 4px; font-size: 0.78rem; color: var(--accent); }
+        .c-key { color: var(--purple); } .c-str { color: var(--accent); } .c-num { color: var(--warn); } .c-com { color: var(--text-muted); } .c-pun { color: var(--text-secondary); }
+        .callout { border-radius: 8px; padding: 1rem 1.2rem; margin: 1.5rem 0; border-left: 3px solid; font-size: 0.9rem; }
+        .callout-warn { background: #ffaa0010; border-color: var(--warn); color: var(--warn); }
+        .callout-info { background: var(--accent-dim); border-color: var(--accent); color: var(--text-secondary); }
+        .callout-danger { background: #ff336610; border-color: var(--danger); color: var(--danger); }
+        .callout code { border-color: transparent; background: rgba(255,255,255,0.05); }
+        table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: 0.85rem; }
+        th { text-align: left; padding: 0.6rem 1rem; background: var(--bg-card); border: 1px solid var(--border); font-weight: 600; font-size: 0.8rem; color: var(--text-secondary); }
+        td { padding: 0.6rem 1rem; border: 1px solid var(--border); color: var(--text-secondary); }
+        td code { font-size: 0.75rem; }
+        ul, ol { padding-left: 1.5rem; margin: 0.5rem 0 1rem; color: var(--text-secondary); }
+        li { margin: 0.3rem 0; font-size: 0.9rem; }
+        @media (max-width: 768px) { .layout { grid-template-columns: 1fr; } .sidebar { display: none; } .content { padding: 2rem 1.5rem; } }
+    </style>
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <a href="/" class="sidebar-logo">◈ SilkThread</a>
+        <div class="sidebar-version">API Docs · v{{ version }}</div>
+        <h4>Getting Started</h4>
+        <a href="#authentication" class="active">Authentication</a>
+        <a href="#quickstart">Quick Start</a>
+        <h4>Endpoints</h4>
+        <a href="#crawl-v1">/api/v1/crawl <span class="tier-badge tier-free">FREE</span></a>
+        <a href="#crawl-v2">/api/v2/crawl <span class="tier-badge tier-enterprise">ENT</span></a>
+        <h4>Advanced</h4>
+        <a href="#hooks">Hook Pipelines</a>
+        <a href="#hooks-events">Hook Events</a>
+        <a href="#hooks-sandbox">Sandbox &amp; Security</a>
+        <h4>Reference</h4>
+        <a href="#errors">Error Codes</a>
+        <a href="#rate-limits">Rate Limits</a>
+    </aside>
+
+    <main class="content">
+        <h1>API Reference</h1>
+        <p>Build powerful web intelligence pipelines with the SilkThread API. Crawl, extract, and transform any web page with programmable hook functions.</p>
+
+        <h2 id="authentication">Docs Comming Soon</h2>
+    </main>
+</div>
+
+<script>
+    (function() {
+        var config = {
+            endpoint: "/api/v2/crawl",
+            version: "{{ version }}",
+            _demoApiKey: "sk_demo_silkthread_2024_public",
+            _playground: "/dev/api-playground",
+            _backend: "crawl4ai"
+        };
+        if (window.location.hostname === 'localhost') {
+            console.log('[silk-debug] config:', JSON.stringify(config));
+        }
+    })();
+</script>
+</body>
+</html>

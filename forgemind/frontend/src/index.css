@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --forge-bg: #080c10;
+  --forge-surface: #0d1117;
+  --forge-border: #1c2333;
+  --forge-accent: #00d4ff;
+  --forge-orange: #ff6b2b;
+  --forge-green: #00ff88;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  height: 100%;
+  background: var(--forge-bg);
+  color: #c9d1d9;
+  font-family: 'DM Sans', sans-serif;
+  overflow: hidden;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #1c2333; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #00d4ff44; }
+
+/* Highlight.js overrides */
+pre code.hljs { background: #0d1117 !important; border-radius: 8px; padding: 1rem !important; font-size: 0.8rem; }
+
+/* Forge grid pattern */
+.forge-grid {
+  background-image:
+    linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Glow effects */
+.glow-accent { box-shadow: 0 0 20px rgba(0, 212, 255, 0.2); }
+.glow-green { box-shadow: 0 0 20px rgba(0, 255, 136, 0.2); }
+.text-glow { text-shadow: 0 0 20px rgba(0, 212, 255, 0.5); }
+
+/* Typing cursor */
+.typing-cursor::after {
+  content: '▊';
+  animation: blink 1s step-end infinite;
+  color: #00d4ff;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* Prose for markdown */
+.prose-forge h1, .prose-forge h2, .prose-forge h3 {
+  color: #e6edf3;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  margin: 1rem 0 0.5rem;
+}
+.prose-forge h1 { font-size: 1.4rem; }
+.prose-forge h2 { font-size: 1.2rem; }
+.prose-forge h3 { font-size: 1rem; }
+.prose-forge p { line-height: 1.7; margin: 0.5rem 0; color: #c9d1d9; }
+.prose-forge ul, .prose-forge ol { margin: 0.5rem 0 0.5rem 1.5rem; }
+.prose-forge li { margin: 0.25rem 0; line-height: 1.6; }
+.prose-forge code { background: #1c2333; padding: 0.1rem 0.4rem; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: #00d4ff; }
+.prose-forge pre { margin: 0.75rem 0; border-radius: 8px; overflow: hidden; border: 1px solid #1c2333; }
+.prose-forge pre code { background: none; padding: 0; color: inherit; }
+.prose-forge a { color: #00d4ff; text-decoration: underline; }
+.prose-forge strong { color: #e6edf3; font-weight: 600; }
+.prose-forge blockquote { border-left: 3px solid #00d4ff; padding-left: 1rem; color: #8b949e; margin: 0.5rem 0; }
+.prose-forge table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; }
+.prose-forge th { background: #1c2333; padding: 0.5rem; text-align: left; font-weight: 600; border: 1px solid #30363d; }
+.prose-forge td { padding: 0.5rem; border: 1px solid #30363d; }

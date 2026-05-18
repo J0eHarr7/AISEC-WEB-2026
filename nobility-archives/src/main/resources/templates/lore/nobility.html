@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Nobility Archives — The Nobility</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h1 class="hero-title">🏰 The Vampire Nobility</h1>
+        <p class="hero-subtitle">Architects of the Eternal Night and Rulers of the Post-Demon War Era.</p>
+        <div class="hero-badges">
+            <span class="badge badge-system">Status: Ancient</span>
+            <span class="badge badge-secure">Tech: Bio-Engineered</span>
+            <span class="badge badge-cve">Access: Forbidden</span>
+        </div>
+    </div>
+</div>
+
+<main class="container">
+
+    <section class="card">
+        <h2>📜 The Age of Dominion</h2>
+        <p>
+            For over ten millennia, the **Nobility** held absolute sway over the Earth. Rising from the ashes of 
+            the Demon War, they utilized a synthesis of advanced science and dark sorcery to rebuild a world 
+            where they were gods and humanity was merely livestock.
+        </p>
+        <p>
+            Their technological achievements — from weather control satellites and cybernetic horses to 
+            interstellar travel — were so advanced that to the surviving human populations, they were 
+            indistinguishable from magic. Today, their influence is fading, yet their massive, automated 
+            castles still stand as silent, deadly sentinels across the Frontier.
+        </p>
+    </section>
+
+    <section class="card card-dark">
+        <h2>🩸 Biological Evolution</h2>
+        <p>
+            The Nobility are not merely "vampires" of myth; they are a highly evolved or engineered species. 
+            While they share the traditional vulnerabilities to sunlight and the requirement for blood, their 
+            physical capabilities are staggering.
+        </p>
+        <ul>
+            <li><strong>Molecular Regeneration:</strong> Capable of healing from near-total physical destruction.</li>
+            <li><strong>Spatial Manipulation:</strong> High-ranking Nobles can often warp the space within their castles.</li>
+            <li><strong>Bio-Weapons:</strong> Most Nobles are masters of genetic engineering, creating mutants to serve as guards.</li>
+        </ul>
+        <blockquote class="lore-quote">
+            "They lived for thousands of years, accumulated knowledge for thousands of years... and in the 
+            end, they grew bored of eternity."
+            <br/><em>— Recorded Fragment, Year 11,995</em>
+        </blockquote>
+    </section>
+
+    <section class="card">
+        <h2>👑 The Aristocratic Hierarchy</h2>
+        <p>
+            Power within the Nobility is strictly tied to lineage. The closer a Noble's blood is to the 
+            **Sacred Ancestor**, the more terrifying their command over reality becomes.
+        </p>
+        <div class="access-table">
+            <table>
+                <thead>
+                    <tr><th>Rank</th><th>Authority</th><th>Characteristics</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>🌙 Sacred Ancestor</td><td>Supreme Ruler</td><td>The progenitor of the race. His word is absolute law.</td></tr>
+                    <tr><td>🏰 Grand Duke</td><td>Territorial Sovereign</td><td>Ancient lords who command flying castles and mutant armies.</td></tr>
+                    <tr><td>⚔️ Count</td><td>Regional Governor</td><td>Maintains order over human villages and Frontier sectors.</td></tr>
+                    <tr class="admin-row"><td>🧛 Lesser Noble</td><td>Aristocracy</td><td>The rank-and-file of the vampire elite.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="card-grid">
+        <div class="card card-sm">
+            <h3>🏰 Count Magnus Lee</h3>
+            <p>One of the oldest surviving Nobles. His castle in the Frontier is a labyrinth of lethal traps and bio-monsters.</p>
+        </div>
+        <div class="card card-sm">
+            <h3>🌹 Baron Mayerling</h3>
+            <p>A Noble who sought to leave Earth for the stars. Known for his tragic defiance of the Sacred Ancestor's laws.</p>
+        </div>
+        <div class="card card-sm">
+            <h3>⚰️ Carmilla</h3>
+            <p>A phantom Countess whose thirst for blood was so great it disgusted even the Sacred Ancestor himself.</p>
+        </div>
+        <div class="card card-sm card-danger">
+            <h3>⚠️ The Blood Price</h3>
+            <p>Entering a Noble's domain without an invitation is a death sentence. Their automated defenses never sleep.</p>
+        </div>
+    </section>
+
+    <section class="card card-dark">
+        <h2>🌑 The Long Twilight</h2>
+        <p>
+            By the year 12,090 A.D., the Nobility is a dying race. Their birth rates have plummeted, and their 
+            once-perfect technology is beginning to fail. They have become insular, retreating into their 
+            gothic fortresses to wait for an inevitable end.
+        </p>
+        <p>
+            However, a Noble in decline is still more dangerous than a thousand human soldiers. Their 
+            **Archive Systems** remain active, protecting the secrets of their origins with 
+            cryptographic seals that have lasted for centuries.
+        </p>
+        <blockquote class="lore-quote">
+            "The night is theirs. We only borrow the day."
+        </blockquote>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <p>Nobility Archives — Imperial Records Section &nbsp;|&nbsp;
+       <em>Maintained by the High Archivist</em>
+    </p>
+</footer>
+
+<script th:src="@{/js/app.js}"></script>
+<div th:replace="~{fragments/navbar :: navbarScript}"></div>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{% extends "../base.html" %}
+{% block title %}Labs — TryHackJoe{% endblock %}
+{% set active = 'labs' %}
+
+{% block content %}
+<div class="page-container">
+  <div class="page-header">
+    <h1>🧪 Labs</h1>
+    <p>Hands-on cybersecurity labs. Spin up. Exploit. Learn.</p>
+  </div>
+
+  <div class="labs-grid">
+    {% for lab in labs %}
+    <div class="lab-card {% if not lab.available %}lab-locked{% endif %}">
+      <div class="lc-top">
+        <span class="lc-cat">{{ lab.category }}</span>
+        <span class="tag {{ lab.difficulty | lower }}">{{ lab.difficulty }}</span>
+      </div>
+      <h3 class="lc-title">{{ lab.title }}</h3>
+      <div class="lc-bottom">
+        <span class="lc-pts">⭐ {{ lab.points }} pts</span>
+        {% if lab.available %}
+          <a href="/labs/{{ lab.id }}" class="btn-primary sm">Start →</a>
+        {% else %}
+          <span class="locked-badge">🔒 Coming Soon</span>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

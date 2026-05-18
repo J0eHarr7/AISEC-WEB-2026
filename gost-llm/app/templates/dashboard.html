@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NeuralForge — Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@300;400;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:       #020409;
+      --bg2:      #080d17;
+      --panel:    #0a1020;
+      --border:   #0d2040;
+      --accent:   #00d4ff;
+      --accent2:  #7b2fff;
+      --accent3:  #ff2d6b;
+      --green:    #2af598;
+      --yellow:   #ffa500;
+      --text:     #c8d8f0;
+      --text-dim: #4a6080;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin:0; padding:0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Rajdhani', sans-serif;
+      min-height: 100vh;
+    }
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image:
+        linear-gradient(rgba(0,212,255,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,212,255,.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── Sidebar ─── */
+    .sidebar {
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      width: 220px;
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      z-index: 100;
+    }
+    .sidebar::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 1px; height: 100%;
+      background: linear-gradient(180deg, transparent, var(--accent2), var(--accent), transparent);
+      opacity: .4;
+    }
+    .sidebar-logo {
+      padding: 24px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sidebar-logo-icon {
+      width: 34px; height: 34px;
+      border: 1.5px solid var(--accent);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 12px rgba(0,212,255,.3);
+      color: var(--accent);
+      font-size: 16px;
+    }
+    .sidebar-logo-name {
+      font-family: 'Orbitron', monospace;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+    .sidebar-logo-name span { color: var(--accent); }
+
+    nav { flex: 1; padding: 20px 0; }
+    .nav-section {
+      padding: 0 16px;
+      margin-bottom: 6px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 9px;
+      color: var(--text-dim);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px;
+      color: var(--text-dim);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all .2s;
+      position: relative;
+      border-left: 2px solid transparent;
+    }
+    .nav-item:hover {
+      color: var(--text);
+      background: rgba(0,212,255,.05);
+    }
+    .nav-item.active {
+      color: var(--accent);
+      background: rgba(0,212,255,.08);
+      border-left-color: var(--accent);
+    }
+    .nav-item .icon { font-size: 16px; width: 20px; text-align: center; }
+    .nav-badge {
+      margin-left: auto;
+      background: var(--accent3);
+      color: #fff;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 9px;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .sidebar-footer {
+      padding: 16px 20px;
+      border-top: 1px solid var(--border);
+    }
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .user-avatar {
+      width: 32px; height: 32px;
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Orbitron', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .user-info { flex: 1; }
+    .user-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .user-role {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px;
+      color: var(--text-dim);
+    }
+    .btn-logout {
+      width: 100%;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px;
+      color: var(--text-dim);
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .btn-logout:hover { border-color: var(--accent3); color: var(--accent3); }
+
+    /* ─── Main content ─── */
+    .main {
+      margin-left: 220px;
+      min-height: 100vh;
+      position: relative;
+      z-index: 1;
+    }
+
+    .topbar {
+      padding: 20px 32px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(2,4,9,.6);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .topbar-title {
+      font-family: 'Orbitron', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .topbar-title span {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 12px;
+      color: var(--text-dim);
+      font-weight: 400;
+      margin-left: 12px;
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border: 1px solid rgba(42,245,152,.2);
+      border-radius: 20px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      color: var(--green);
+    }
+    .dot { width:6px; height:6px; border-radius:50%; background: var(--green); box-shadow: 0 0 6px var(--green); animation: blink 2s ease-in-out infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+    .content { padding: 32px; }
+
+    /* Stats row */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .stat-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color .2s;
+    }
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+    }
+    .stat-card.c1::before { background: var(--accent); }
+    .stat-card.c2::before { background: var(--accent2); }
+    .stat-card.c3::before { background: var(--green); }
+    .stat-card.c4::before { background: var(--yellow); }
+    .stat-card:hover { border-color: var(--accent); }
+
+    .stat-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px;
+      color: var(--text-dim);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .stat-value {
+      font-family: 'Orbitron', monospace;
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .stat-sub {
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+    .stat-icon {
+      position: absolute;
+      top: 16px; right: 16px;
+      font-size: 24px;
+      opacity: .3;
+    }
+
+    /* Flows table */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Orbitron', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 2px;
+    }
+    .btn-new {
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      border: none;
+      border-radius: 7px;
+      padding: 9px 18px;
+      color: #fff;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: transform .15s, box-shadow .2s;
+    }
+    .btn-new:hover { transform: translateY(-1px); box-shadow: 0 5px 20px rgba(0,212,255,.25); }
+
+    .table-wrap {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    thead tr {
+      background: rgba(0,212,255,.04);
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      padding: 12px 20px;
+      text-align: left;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px;
+      color: var(--text-dim);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    tbody tr {
+      border-bottom: 1px solid rgba(13,32,64,.6);
+      transition: background .15s;
+    }
+    tbody tr:hover { background: rgba(0,212,255,.04); }
+    tbody tr:last-child { border-bottom: none; }
+    td {
+      padding: 14px 20px;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .flow-name {
+      font-weight: 600;
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+    .status-badge.active { background: rgba(42,245,152,.1); color: var(--green); border: 1px solid rgba(42,245,152,.2); }
+    .status-badge.building { background: rgba(0,212,255,.1); color: var(--accent); border: 1px solid rgba(0,212,255,.2); }
+    .status-badge.error { background: rgba(255,45,107,.1); color: var(--accent3); border: 1px solid rgba(255,45,107,.2); }
+    .status-dot { width:5px; height:5px; border-radius:50%; background: currentColor; }
+
+    .act-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 5px 12px;
+      color: var(--text-dim);
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px;
+      cursor: pointer;
+      transition: all .15s;
+      margin-right: 4px;
+    }
+    .act-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Alert banner */
+    .alert-bar {
+      background: rgba(123,47,255,.1);
+      border: 1px solid rgba(123,47,255,.3);
+      border-radius: 10px;
+      padding: 14px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .alert-icon { color: var(--accent2); font-size: 18px; }
+    .alert-text { font-size: 13px; color: var(--text); }
+    .alert-text strong { color: var(--accent2); }
+    .alert-link {
+      margin-left: auto;
+      color: var(--accent);
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .alert-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="sidebar-logo-icon">⬡</div>
+    <div class="sidebar-logo-name">Neural<span>Forge</span></div>
+  </div>
+  <nav>
+    <div class="nav-section" style="margin-top:16px;">Workspace</div>
+    <a href="/dashboard" class="nav-item active">
+      <span class="icon">◈</span> Dashboard
+    </a>
+    <a href="/builder" class="nav-item">
+      <span class="icon">⬡</span> Flow Builder
+    </a>
+    <a href="#" class="nav-item">
+      <span class="icon">◎</span> Components
+      <span class="nav-badge">5</span>
+    </a>
+    <div class="nav-section" style="margin-top:20px;">Operations</div>
+    <a href="#" class="nav-item">
+      <span class="icon">◷</span> Executions
+    </a>
+    <a href="#" class="nav-item">
+      <span class="icon">◉</span> Monitoring
+    </a>
+    <a href="#" class="nav-item">
+      <span class="icon">⬟</span> API Keys
+    </a>
+    <div class="nav-section" style="margin-top:20px;">System</div>
+    <a href="#" class="nav-item">
+      <span class="icon">◌</span> Settings
+    </a>
+    <a href="#" class="nav-item">
+      <span class="icon">◻</span> Docs
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="user-chip">
+      <div class="user-avatar">{{ user[0]|upper }}</div>
+      <div class="user-info">
+        <div class="user-name">{{ user }}</div>
+        <div class="user-role">operator</div>
+      </div>
+    </div>
+    <button class="btn-logout" onclick="window.location='/logout'">[ disconnect ]</button>
+  </div>
+</aside>
+
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-title">Dashboard <span>// overview</span></div>
+    <div class="topbar-right">
+      <div class="status-pill"><div class="dot"></div>All Systems Nominal</div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <div class="alert-bar">
+      <span class="alert-icon">⬡</span>
+      <span class="alert-text"><strong>New Feature:</strong> Custom AI Tool Validator is now available in Flow Builder. Validate your component code before deployment.</span>
+      <a class="alert-link" href="/builder">Open Builder →</a>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card c1">
+        <div class="stat-label">Active Flows</div>
+        <div class="stat-value">4</div>
+        <div class="stat-sub">2 running now</div>
+        <div class="stat-icon">⬡</div>
+      </div>
+      <div class="stat-card c2">
+        <div class="stat-label">API Calls (24h)</div>
+        <div class="stat-value">8,412</div>
+        <div class="stat-sub">+12.4% vs yesterday</div>
+        <div class="stat-icon">◎</div>
+      </div>
+      <div class="stat-card c3">
+        <div class="stat-label">Tokens Used</div>
+        <div class="stat-value">1.2M</div>
+        <div class="stat-sub">GPT-4 + Claude-3</div>
+        <div class="stat-icon">◈</div>
+      </div>
+      <div class="stat-card c4">
+        <div class="stat-label">Components</div>
+        <div class="stat-value">12</div>
+        <div class="stat-sub">3 custom tools</div>
+        <div class="stat-icon">⬟</div>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <div class="section-title">Active Flows</div>
+      <button class="btn-new" onclick="window.location='/builder'">+ New Flow</button>
+    </div>
+    <div class="table-wrap">
+      <table id="flows-table">
+        <thead>
+          <tr>
+            <th>Flow Name</th>
+            <th>Status</th>
+            <th>Nodes</th>
+            <th>Last Run</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="flow-name">GPT-4 Data Pipeline</td>
+            <td><span class="status-badge active"><span class="status-dot"></span>Active</span></td>
+            <td>7</td>
+            <td>2 min ago</td>
+            <td><button class="act-btn">Edit</button><button class="act-btn">Run</button></td>
+          </tr>
+          <tr>
+            <td class="flow-name">Claude Summarizer</td>
+            <td><span class="status-badge active"><span class="status-dot"></span>Active</span></td>
+            <td>4</td>
+            <td>18 min ago</td>
+            <td><button class="act-btn">Edit</button><button class="act-btn">Run</button></td>
+          </tr>
+          <tr>
+            <td class="flow-name">RAG Knowledge Base</td>
+            <td><span class="status-badge building"><span class="status-dot"></span>Building</span></td>
+            <td>12</td>
+            <td>1 hr ago</td>
+            <td><button class="act-btn">Edit</button><button class="act-btn">Run</button></td>
+          </tr>
+          <tr>
+            <td class="flow-name">Multi-Agent Orchestrator</td>
+            <td><span class="status-badge error"><span class="status-dot"></span>Error</span></td>
+            <td>9</td>
+            <td>3 hrs ago</td>
+            <td><button class="act-btn">Edit</button><button class="act-btn">Debug</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

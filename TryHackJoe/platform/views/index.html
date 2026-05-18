@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block title %}TryHackJoe — Learn. Hack. Repeat.{% endblock %}
+{% block bodyclass %}landing{% endblock %}
+
+{% block content %}
+<div class="hero">
+  <div class="hero-bg">
+    <canvas id="matrixCanvas"></canvas>
+    <div class="hero-grid"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">🔐 Free Access · No Credit Card</div>
+    <h1 class="hero-title">
+      Learn Cybersecurity<br>
+      <span class="hero-accent">The Hard Way.</span>
+    </h1>
+    <p class="hero-sub">
+      Real labs. Real CVEs. Real skills.<br>
+      TryHackJoe puts you inside the vulnerability.
+    </p>
+    <div class="hero-cta">
+      <a href="/register" class="btn-primary">Start for Free →</a>
+      <a href="/labs" class="btn-ghost">Browse Labs</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">12k+</span><span class="stat-label">Hackers</span></div>
+      <div class="stat"><span class="stat-num">80+</span><span class="stat-label">Labs</span></div>
+      <div class="stat"><span class="stat-num">35+</span><span class="stat-label">CVEs Covered</span></div>
+    </div>
+  </div>
+</div>
+
+<section class="features">
+  <div class="container">
+    <h2 class="section-title">Why TryHackJoe?</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feat-icon">🧪</div>
+        <h3>Real Environments</h3>
+        <p>Every lab spins up an isolated Docker container. Break things without breaking anything real.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">📋</div>
+        <h3>Guided Learning Paths</h3>
+        <p>From HTTP basics to advanced CVE exploitation. Follow structured paths or jump straight to what interests you.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">🔎</div>
+        <h3>CVE Deep Dives</h3>
+        <p>Don't just read about vulnerabilities — exploit them in a safe environment and truly understand the impact.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">🏆</div>
+        <h3>Points & Rankings</h3>
+        <p>Compete with the community. Earn points for every lab completed and climb the leaderboard.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="featured-lab">
+  <div class="container">
+    <div class="fl-inner">
+      <div class="fl-text">
+        <div class="fl-badge">🔥 Featured Lab</div>
+        <h2>REACT2SHELL</h2>
+        <p class="fl-sub">CVE-2025-12735 — expr-eval RCE</p>
+        <p>Discover how a popular JavaScript math expression library became an RCE vector. Walk through the vulnerability, understand the root cause, and exploit it live.</p>
+        <a href="/register" class="btn-primary">Take the Lab →</a>
+      </div>
+      <div class="fl-terminal">
+        <div class="term-bar">
+          <span class="term-dot red"></span>
+          <span class="term-dot yellow"></span>
+          <span class="term-dot green"></span>
+          <span class="term-title">terminal</span>
+        </div>
+        <div class="term-body">
+          <div class="term-line"><span class="prompt">$</span> curl -X FLAG http://target/flag \</div>
+          <div class="term-line indent">-H 'Content-Type: application/json' \</div>
+          <div class="term-line indent">-d '{"command": "..."}'</div>
+          <div class="term-line blank"></div>
+          <div class="term-line"><span class="term-out">{"result": "uid=0(root) gid=0(root)"}</span></div>
+          <div class="term-line blank"></div>
+          <div class="term-line"><span class="prompt">$</span> <span class="cursor blink">_</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p>⚡ TryHackJoe — A cybersecurity learning platform</p>
+    <p class="footer-sub">Build By J0e with all the Love and the Coffee</p>
+  </div>
+</footer>
+
+<script>
+// Matrix rain effect
+const canvas = document.getElementById('matrixCanvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+const chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノABCDEF';
+const cols = Math.floor(canvas.width / 20);
+const drops = Array(cols).fill(1);
+function draw() {
+  ctx.fillStyle = 'rgba(0,0,0,0.05)';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = '#00d4aa22';
+  ctx.font = '14px JetBrains Mono';
+  drops.forEach((y, i) => {
+    const c = chars[Math.floor(Math.random() * chars.length)];
+    ctx.fillText(c, i * 20, y * 20);
+    if (y * 20 > canvas.height && Math.random() > 0.975) drops[i] = 0;
+    drops[i]++;
+  });
+}
+setInterval(draw, 60);
+window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+</script>
+{% endblock %}

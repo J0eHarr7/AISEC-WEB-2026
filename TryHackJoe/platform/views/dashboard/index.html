@@ -1,0 +1,99 @@
+{% extends "../base.html" %}
+{% block title %}Dashboard — TryHackJoe{% endblock %}
+{% set active = 'dashboard' %}
+
+{% block content %}
+<div class="dashboard">
+  <aside class="sidebar">
+    <div class="sidebar-user">
+      <div class="avatar-circle">{{ user.username[0] | upper }}</div>
+      <div>
+        <div class="sb-username">{{ user.username }}</div>
+        <div class="sb-role">Hacker</div>
+      </div>
+    </div>
+    <nav class="sb-nav">
+      <a href="/dashboard" class="sb-link active">🏠 Overview</a>
+      <a href="/labs" class="sb-link">🧪 Labs</a>
+      <a href="/blog" class="sb-link">📰 Blog</a>
+      <a href="/dashboard/profile" class="sb-link">👤 Profile</a>
+    </nav>
+    <div class="sb-progress-section">
+      <div class="sb-section-title">Learning Paths</div>
+      {% for path in paths %}
+      <div class="sb-path">
+        <span>{{ path.icon }} {{ path.title }}</span>
+        <span class="sb-path-badge">{{ path.difficulty }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </aside>
+
+  <main class="dash-main">
+    <div class="dash-header">
+      <div>
+        <h1>Welcome back, <span class="accent">{{ user.username }}</span> 👋</h1>
+        <p class="dash-sub">You have {{ completed | length }} lab(s) completed. Keep pushing.</p>
+      </div>
+    </div>
+
+    <div class="dash-grid">
+      <!-- Active Lab Spotlight -->
+      <div class="dash-card spotlight">
+        <div class="card-badge">🔥 Featured</div>
+        <h2>REACT2SHELL</h2>
+        <p class="card-cve">CVE-2025-55182 — Remote Code Execution</p>
+        <p>Dive into a real-world RCE vulnerability. Answer 5 questions, exploit the lab, and capture the flag.</p>
+        <div class="card-meta">
+          <span class="tag medium">Medium</span>
+          <span class="tag points">500 pts</span>
+          {% if 'react2shell' in completed %}
+            <span class="tag done">✓ Completed</span>
+          {% endif %}
+        </div>
+        <a href="/labs/react2shell" class="btn-primary mt">
+          {% if 'react2shell' in completed %}Review Lab{% else %}Start Lab{% endif %} →
+        </a>
+      </div>
+
+      <!-- Stats -->
+      <div class="dash-card stats-card">
+        <h3>Your Stats</h3>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-val">{{ completed | length }}</span>
+            <span class="stat-lbl">Completed</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-val">{{ (completed | length) * 500 }}</span>
+            <span class="stat-lbl">Points</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-val">{{ recentLabs | length }}</span>
+            <span class="stat-lbl">Available</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Labs -->
+      <div class="dash-card lab-list-card">
+        <h3>All Labs</h3>
+        <div class="lab-list">
+          {% for lab in recentLabs %}
+          <div class="lab-item {% if lab.id in completed %}lab-done{% endif %}">
+            <div class="lab-info">
+              <span class="lab-name">{{ lab.title }}</span>
+              <span class="lab-cat">{{ lab.category }}</span>
+            </div>
+            <div class="lab-right">
+              <span class="tag {{ lab.difficulty | lower }}">{{ lab.difficulty }}</span>
+              <span class="lab-pts">{{ lab.points }} pts</span>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+{% endblock %}

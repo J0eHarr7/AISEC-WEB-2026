@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Nobility Archives — The Hunters</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h1 class="hero-title">⚔️ The Vampire Hunters</h1>
+        <p class="hero-subtitle">The last line of defense between the Frontier and the Night — Year 12090 A.D.</p>
+        <div class="hero-badges">
+            <span class="badge badge-system">Guild Registered</span>
+            <span class="badge badge-secure">Bounty Level: S-Class</span>
+            <span class="badge badge-cve">Frontier Certified</span>
+        </div>
+    </div>
+</div>
+
+<main class="container">
+
+    <section class="card">
+        <h2>📜 Origins of the Hunt</h2>
+        <p>
+            When the **Nobility** rose to dominance following the Demon War, humanity was nearly extinguished. 
+            As the vampire lords' power began its slow, ten-millennia decay, a new class of human emerged: the Hunter. 
+            Part mercenary, part survivalist, and part warrior-monk, these individuals are the only ones capable of 
+            standing against the supernatural technology and bio-engineered horrors of the aristocracy.
+        </p>
+        <p>
+            The **Hunter's Guild** was formed to regulate these warriors, providing a centralized system for bounties, 
+            licensing, and the exchange of tactical intelligence regarding Noble movements and castle defenses.
+        </p>
+    </section>
+
+    <section class="card card-dark">
+        <h2>🎖️ Guild Rankings & Noted Hunters</h2>
+        <p>
+            The Guild maintains a strict hierarchy based on successful exterminations and survival rates. While most 
+            hunters struggle to survive a single encounter with a Lesser Noble, the elites are feared even by the Counts.
+        </p>
+        <div class="access-table">
+            <table>
+                <thead>
+                    <tr><th>Rank</th><th>Designation</th><th>Notable Examples</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>🏆 S-Rank</td><td>Legendary</td><td>D (Unclassified), The Marcus Brothers</td></tr>
+                    <tr><td>⚔️ A-Rank</td><td>Master Hunter</td><td>Abel Cross, Leila</td></tr>
+                    <tr><td>🏹 B-Rank</td><td>Frontier Specialist</td><td>The Borgoff Team</td></tr>
+                    <tr class="admin-row"><td>🛡️ C-Rank</td><td>Vanguard</td><td>Village Militia, Mercenaries</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>🗡️ D: The Ultimate Dhampir</h2>
+        <p>
+            Though he refuses a formal Guild rank, **D** is universally recognized as the most lethal Hunter on the Frontier. 
+            Traveling on a cybernetic black horse, he carries a massive longsword that has tasted the blood of countless 
+            Nobles. 
+        </p>
+        <p>
+            His efficiency stems from his dual nature. As a dhampir, he possesses the **supernatural traits** of the 
+            Nobility—speed, strength, and an almost instantaneous healing factor—but he is not bound by the same 
+            weaknesses. He walks in the sun, though he remains a creature of the shadows.
+        </p>
+        <blockquote class="lore-quote">
+            "He has a way of looking at a man... like he's already seen his death and is just waiting for the 
+            rest of the world to catch up."
+            <br/><em>— Sheriff of Clayborn Village</em>
+        </blockquote>
+    </section>
+
+    <section class="card-grid">
+        <div class="card card-sm">
+            <h3>🚜 The Marcus Brothers</h3>
+            <p>A family of hunters utilizing an armored tank-carriage. They represent the peak of human mechanical warfare against vampires.</p>
+        </div>
+        <div class="card card-sm">
+            <h3>🏍️ Leila</h3>
+            <p>A fierce mercenary who lost her family to the Nobility. Her skill with a motorcycle and sidearms is legendary in the Southern Frontier.</p>
+        </div>
+        <div class="card card-sm">
+            <h3>👁️ The Left Hand</h3>
+            <p>A mysterious, talking parasite living in D's hand. It provides tactical analysis and can consume elemental energy.</p>
+        </div>
+        <div class="card card-sm card-danger">
+            <h3>⚰️ The Last Bounty</h3>
+            <p>A warning to all: hunting a Noble in their own castle is a suicide mission. Most Guild logs end at the gates.</p>
+        </div>
+    </section>
+
+    <section class="card card-dark">
+        <h2>🛠️ Tools of the Trade</h2>
+        <p>
+            Standard steel is useless against the bio-engineered skin of the Nobility. Hunters rely on specialized 
+            equipment developed over centuries of trial and error:
+        </p>
+        <ul>
+            <li><strong>Silver-Coated Armaments:</strong> Essential for bypassing Noble regeneration.</li>
+            <li><strong>UV Flash-Grenades:</strong> Artificial sunlight used to temporarily blind and burn vampires.</li>
+            <li><strong>Cybernetic Enhancements:</strong> Many hunters replace limbs with high-powered prosthetics to match Noble strength.</li>
+            <li><strong>Wooden Stakes & Crosses:</strong> While largely considered "old world myths," they still hold psychological and occasional physical weight against lower-tier mutants.</li>
+        </ul>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <p>Nobility Archives — Hunter's Guild Sub-Terminal &nbsp;|&nbsp;
+       <em>Year 12090 A.D.</em>
+    </p>
+</footer>
+
+<script th:src="@{/js/app.js}"></script>
+<div th:replace="~{fragments/navbar :: navbarScript}"></div>
+</body>
+</html>

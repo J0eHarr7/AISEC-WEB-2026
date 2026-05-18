@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Nobility Archives — Home</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h1 class="hero-title">🧛 The Nobility Archives</h1>
+        <p class="hero-subtitle">Year 12090 A.D. — A repository of forbidden knowledge from the era of the Vampire Nobility.</p>
+        <div class="hero-badges">
+            <span class="badge badge-system">📍 Northern Frontier</span>
+            <span class="badge badge-secure">🌙 Post-Nobility Era</span>
+            <span class="badge badge-cve">⚔️ Hunter's Guild</span>
+        </div>
+    </div>
+</div>
+
+<main class="container">
+
+    <!-- Introduction -->
+    <section class="card">
+        <h2>📜 About the Archives</h2>
+        <p>
+            The Nobility Archives is the most comprehensive record of the Vampire Nobility ever assembled —
+            maintained by the Hunter's Guild and updated by frontier archivists across the known territories.
+            Here you will find histories of the great Noble houses, accounts of legendary hunters, and
+            chronicles of the long war between humanity and the immortal aristocracy.
+        </p>
+        <p>
+            It is now the year 12,090 A.D. The Nobility — once the undisputed rulers of all Earth —
+            have fallen into decline. Their magnificent castles still dot the landscape, silent monuments
+            to ten thousand years of dominion. But in the darkness, many still survive.
+        </p>
+    </section>
+
+    <!-- The World -->
+    <section class="card card-dark">
+        <h2>🌍 The World of Vampire Hunter D</h2>
+        <p>
+            After a catastrophic nuclear war known as the Demon War, human civilization collapsed and the
+            Vampire Nobility rose to power. Wielding technology indistinguishable from magic — bio-engineering,
+            dimensional manipulation, and ancient science — they rebuilt the world in their own image.
+        </p>
+        <p>
+            Humanity survived as a subservient population, scattered across frontier towns and walled villages,
+            always under the shadow of the nearest Noble's castle. Mutants, werewolves, and creatures engineered
+            by the Nobility now roam freely across the wasteland between settlements.
+        </p>
+        <blockquote class="lore-quote">
+            "The Nobility built a world of eternal night. Humanity endures within it, waiting for a dawn
+            that may never come."
+            <br/><em>— Frontier Historian, Year 12,001</em>
+        </blockquote>
+    </section>
+
+    <!-- Key figures -->
+    <section class="card-grid">
+        <a href="/lore/hunters" class="card-link">
+            <div class="card card-sm">
+                <h3>⚔️ D — The Hunter</h3>
+                <p>A dhampir of unmatched skill. Half-human, half-Noble. The most feared hunter on the frontier.</p>
+            </div>
+        </a>
+        <a href="/lore/nobility" class="card-link">
+            <div class="card card-sm">
+                <h3>🏰 The Nobility</h3>
+                <p>Ancient vampire lords who ruled Earth for ten millennia. Powerful beyond measure, now in slow decline.</p>
+            </div>
+        </a>
+        <a href="/archives" class="card-link">
+            <div class="card card-sm">
+                <h3>📦 Hunter Logs</h3>
+                <p>Field reports, bounty records, and tactical intelligence gathered by Guild-registered hunters.</p>
+            </div>
+        </a>
+        <a href="/lore/nobility" class="card-link card-link-danger">
+            <div class="card card-sm card-danger">
+                <h3>⚰️ Forbidden Lore</h3>
+                <p>Sealed records of the Greater Nobility. Restricted to senior archivists and above.</p>
+            </div>
+        </a>
+    </section>
+
+    <!-- The Nobility -->
+    <section class="card">
+        <h2>🦇 The Vampire Nobility</h2>
+        <p>
+            The Nobility are an ancient race of vampires who rose to dominance following humanity's self-inflicted
+            apocalypse. Though biologically similar to the vampires of old legend — vulnerable to sunlight,
+            requiring blood, possessing supernatural strength and speed — they far surpass those myths in power
+            and sophistication.
+        </p>
+        <p>
+            The greatest among them, the <strong>Grand Dukes</strong> and <strong>Sacred Ancestors</strong>,
+            are believed to be effectively immortal. They engineered entire ecosystems, raised armies of mutant
+            creatures, and constructed castles that were in truth vast technological fortresses.
+        </p>
+        <div class="access-table">
+            <table>
+                <thead>
+                    <tr><th>Title</th><th>Standing</th><th>Known Examples</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>🩸 Sacred Ancestor</td><td>Supreme</td><td>The Sacred Ancestor (identity unknown)</td></tr>
+                    <tr><td>👑 Grand Duke</td><td>Absolute Nobility</td><td>Duke Dorleac, Count Magnus Lee</td></tr>
+                    <tr><td>🏰 Count / Baron</td><td>Regional Lord</td><td>Count Lee, Baron Mayerling</td></tr>
+                    <tr class="admin-row"><td>🧛 Lesser Nobility</td><td>Aristocracy</td><td>Various frontier lords</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- D -->
+    <section class="card card-dark">
+        <h2>🗡️ D — Vampire Hunter</h2>
+        <p>
+            Known only as <strong>D</strong>, this solitary hunter travels the frontier on a cybernetic horse,
+            taking contracts to protect human settlements from Noble and mutant threats. His origins are shrouded
+            in mystery — but his skill is unquestioned.
+        </p>
+        <p>
+            D is a <strong>dhampir</strong>: the offspring of a human and a vampire Noble. This heritage grants
+            him the supernatural strength, speed, and regeneration of the Nobility, while allowing him to walk
+            freely in sunlight. He wields a massive longsword and is accompanied by a sardonic, parasitic
+            hand-dweller known only as <em>Left Hand</em>.
+        </p>
+        <blockquote class="lore-quote">
+            "He's beautiful... but there's something frightening about him. Something that isn't human."
+            <br/><em>— Doris Lang, frontier farmer</em>
+        </blockquote>
+        <p>
+            Rumoured to be the son of the Sacred Ancestor himself, D is feared and shunned by humans and
+            Nobility alike. He accepts this solitude without complaint, and rides on.
+        </p>
+    </section>
+
+    <!-- The Hunter's Guild -->
+    <section class="card">
+        <h2>⚔️ The Hunter's Guild</h2>
+        <p>
+            The Hunter's Guild is the primary organisation responsible for licensing and coordinating
+            vampire hunters across the frontier. Guild-registered hunters take on contracts ranging from
+            escort missions and monster extermination to direct assaults on Noble castles.
+        </p>
+        <p>
+            Hunters are ranked by the Guild based on their record and capability. D operates outside
+            the formal ranking system — no classification has ever been agreed upon for a dhampir of
+            his calibre.
+        </p>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <p>Nobility Archives — Est. Year 12090 A.D. &nbsp;|&nbsp;
+       <em>Maintained by the Hunter's Guild</em>
+    </p>
+</footer>
+
+<script th:src="@{/js/app.js}"></script>
+<div th:replace="~{fragments/navbar :: navbarScript}"></div>
+</body>
+</html>

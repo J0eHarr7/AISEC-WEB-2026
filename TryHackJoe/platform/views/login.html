@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Login — TryHackJoe{% endblock %}
+{% block bodyclass %}auth-page{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <span class="logo-icon">⚡</span>
+      <span class="logo-text">TryHack<span class="logo-accent">Joe</span></span>
+    </div>
+    <h1 class="auth-title">Welcome back, hacker.</h1>
+    <p class="auth-sub">Log in to access your labs and learning paths.</p>
+
+    {% if error %}
+    <div class="auth-error">⚠️ {{ error }}</div>
+    {% endif %}
+
+    <form method="POST" action="/login" class="auth-form">
+      <input type="hidden" name="next" value="{{ next }}">
+      <div class="field">
+        <label>Username</label>
+        <input type="text" name="username" placeholder="your_handle" required autofocus>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" name="password" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn-primary full">Login →</button>
+    </form>
+
+    <p class="auth-switch">Don't have an account? <a href="/register">Register here</a></p>
+  </div>
+  <div class="auth-deco">
+    <pre class="ascii-art">
+ _____ ___ _   _ 
+|_   _/ __| | | |
+  | || (__| |_| |
+  |_| \___|\___/ 
+TryHackJoe v1.0</pre>
+  </div>
+</div>
+{% endblock %}

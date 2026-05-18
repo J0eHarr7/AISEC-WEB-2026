@@ -1,0 +1,26 @@
+{% extends "../base.html" %}
+{% block title %}{{ post.title }} — TryHackJoe{% endblock %}
+{% set active = 'blog' %}
+
+{% block content %}
+<div class="page-container" style="max-width:780px">
+  <div style="margin-bottom:2rem;">
+    <a href="/blog" style="color:#666; font-size:0.85rem; text-decoration:none;">← Back to Blog</a>
+  </div>
+  <div class="bc-cat" style="margin-bottom:1rem;">{{ post.category }}</div>
+  <h1 style="font-size:2rem; margin:0 0 1rem; line-height:1.3;">{{ post.title }}</h1>
+  <div class="bc-meta" style="margin-bottom:2rem;">
+    <span>✍️ {{ post.author }}</span>
+    <span>🕐 {{ post.readTime }}</span>
+    <span>📅 {{ post.date }}</span>
+  </div>
+  <div class="post-body">{{ post.content | safe }}</div>
+  {% if post.slug == 'understanding-cve-2025-12735' %}
+  <div style="margin-top:2rem; padding:1.5rem; background:#0d0d1a; border:1px solid #00d4aa44; border-radius:12px;">
+    <p style="color:#00d4aa; font-weight:600; margin:0 0 0.5rem;">🧪 Ready to exploit it?</p>
+    <p style="color:#888; margin:0 0 1rem;">The REACT2SHELL lab lets you exploit CVE-2025-12735 in a live environment.</p>
+    <a href="/labs/react2shell" class="btn-primary">Open Lab →</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+version: "3.8"
+
+services:
+  crawl4ai:
+    image: unclecode/crawl4ai:0.7.5
+    container_name: silkthread-backend
+    shm_size: "1g"
+    environment:
+      - CRAWL4AI_API_TOKEN=           
+      - MAX_CONCURRENT_TASKS=10
+    volumes:
+      - ./flag.txt:/app/flag.txt:ro 
+    networks:
+      - internal
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 2048M
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:11235/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  silkthread-proxy:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: silkthread-proxy
+    ports:
+      - "5000:5000"
+    environment:
+      - CRAWL4AI_BACKEND=http://crawl4ai:11235
+    depends_on:
+      crawl4ai:
+        condition: service_healthy
+    networks:
+      - internal
+      - external
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+
+networks:
+  # Internal: crawl4ai ↔ proxy only
+  internal:
+    driver: bridge
+    internal: true
+
+  # External: proxy ↔ internet (player access)
+  external:
+    driver: bridge

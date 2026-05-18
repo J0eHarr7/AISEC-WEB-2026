@@ -1,0 +1,27 @@
+{% extends "../base.html" %}
+{% block title %}Blog — TryHackJoe{% endblock %}
+{% set active = 'blog' %}
+
+{% block content %}
+<div class="page-container">
+  <div class="page-header">
+    <h1>📰 Blog</h1>
+    <p>CVE write-ups, tutorials, and threat intelligence from the TryHackJoe team.</p>
+  </div>
+
+  <div class="blog-grid">
+    {% for post in posts %}
+    <a href="/blog/{{ post.slug }}" class="blog-card">
+      <div class="bc-cat">{{ post.category }}</div>
+      <h3 class="bc-title">{{ post.title }}</h3>
+      <p class="bc-excerpt">{{ post.excerpt }}</p>
+      <div class="bc-meta">
+        <span>✍️ {{ post.author }}</span>
+        <span>🕐 {{ post.readTime }}</span>
+        <span>📅 {{ post.date }}</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

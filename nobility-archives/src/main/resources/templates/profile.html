@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Nobility Archives — Identity Dossier</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="container">
+    <div class="page-header">
+        <h1>👤 Identity Dossier</h1>
+        <p class="page-subtitle">Central Frontier Database — Identification Record</p>
+    </div>
+
+    <section class="card">
+        <h2>🪪 Subject Information</h2>
+        <div class="profile-grid">
+            <div class="profile-field">
+                <label>Designation</label>
+                <span class="profile-value" th:text="${user.username}">—</span>
+            </div>
+            <div class="profile-field">
+                <label>Assigned Class</label>
+                <span class="profile-value badge" th:text="${user.role}"
+                      th:classappend="${user.admin} ? 'badge-admin' : 'badge-default'">—</span>
+            </div>
+            <div class="profile-field">
+                <label>Genetic Origin</label>
+                <span class="profile-value">Humanoid / Frontier Native</span>
+            </div>
+            <div class="profile-field">
+                <label>Current Status</label>
+                <span class="profile-value status-active">● ACTIVE</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="card card-dark">
+        <h2>🛡️ Operational Clearances</h2>
+        <p>The following access levels have been verified via the Imperial Seal:</p>
+        <div class="clearance-list">
+            <div class="clearance-item">
+                <span class="clearance-icon">⚔️</span>
+                <div class="clearance-info">
+                    <strong>Hunter's Guild License</strong>
+                    <p th:text="${user.hunter} ? 'AUTHORIZED: Subject is permitted to accept Frontier bounties.' : 'REVOKED: Subject lacks verified combat kills.'">Loading...</p>
+                </div>
+            </div>
+            <div class="clearance-item">
+                <span class="clearance-icon">🏰</span>
+                <div class="clearance-info">
+                    <strong>Nobility Lineage Verified</strong>
+                    <p th:text="${user.admin} ? 'CONFIRMED: Bloodline match detected. Welcome, Lord.' : 'DENIED: No Noble markers found in DNA sample.'">Loading...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>🗂️ Terminal Access Rights</h2>
+        <p>Your current biometric signature permits access to the following sectors:</p>
+        <ul class="access-list">
+            <li>
+                <span class="access-status check">✅</span> 
+                <strong>Public Lore Banks:</strong> Open access for all Frontier inhabitants.
+            </li>
+            <li th:classappend="${user.hunter} ? '' : 'locked-item'">
+                <span class="access-status" th:text="${user.hunter} ? '✅' : '🔒'">—</span> 
+                <strong>Restricted Archives:</strong> Detailed tactical data on Noble castles.
+            </li>
+            <li th:classappend="${user.admin} ? '' : 'locked-item'">
+                <span class="access-status" th:text="${user.admin} ? '👑' : '🔒'">—</span> 
+                <strong>The Inner Sanctum:</strong> Administrative control of the Archive network.
+            </li>
+        </ul>
+    </section>
+
+    <section class="card-sm-action">
+        <button class="btn btn-danger" onclick="logout()">🛑 Terminate Neural Link (Logout)</button>
+    </section>
+</main>
+
+<footer class="footer">
+    <p>Frontier Identity Services — Year 12090 A.D. &nbsp;|&nbsp; 
+       <a href="/api/public-key" class="footer-link">🔑 System Seal</a>
+    </p>
+</footer>
+
+<script>
+function logout() {
+    // Purge the session seal from the local terminal
+    document.cookie = 'nobility_token=; Max-Age=0; path=/';
+    window.location.href = '/login';
+}
+</script>
+<div th:replace="~{fragments/navbar :: navbarScript}"></div>
+</body>
+</html>

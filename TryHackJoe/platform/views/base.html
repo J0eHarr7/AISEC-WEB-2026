@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}TryHackJoe{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/main.css">
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block bodyclass %}{% endblock %}">
+  {% block navbar %}
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">TryHack<span class="logo-accent">Joe</span></span>
+      </a>
+      <div class="nav-links">
+        {% if user %}
+          <a href="/dashboard" class="nav-link {% if active == 'dashboard' %}active{% endif %}">Dashboard</a>
+          <a href="/labs" class="nav-link {% if active == 'labs' %}active{% endif %}">Labs</a>
+          <a href="/blog" class="nav-link {% if active == 'blog' %}active{% endif %}">Blog</a>
+          <div class="nav-user">
+            <span class="nav-username">{{ user.username }}</span>
+            <a href="/logout" class="nav-btn-outline">Logout</a>
+          </div>
+        {% else %}
+          <a href="/blog" class="nav-link">Blog</a>
+          <a href="/login" class="nav-link">Login</a>
+          <a href="/register" class="nav-btn">Start Hacking</a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+  {% endblock %}
+
+  {% block content %}{% endblock %}
+
+  <script src="/js/main.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "tryhackjoe-platform",
+  "version": "1.0.0",
+  "description": "TryHackJoe - Cybersecurity Learning Platform (CTF Challenge)",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.6",
+    "express": "^4.18.2",
+    "express-session": "^1.17.3",
+    "jsonwebtoken": "^9.0.2",
+    "expr-eval": "2.0.2",
+    "nunjucks": "^3.2.4",
+    "sqlite3": "^5.1.7",
+    "uuid": "^9.0.0"
+  }
+}

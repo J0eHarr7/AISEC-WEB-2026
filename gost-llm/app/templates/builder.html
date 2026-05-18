@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NeuralForge — Flow Builder</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@300;400;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:       #020409;
+      --bg2:      #080d17;
+      --panel:    #0a1020;
+      --border:   #0d2040;
+      --accent:   #00d4ff;
+      --accent2:  #7b2fff;
+      --accent3:  #ff2d6b;
+      --green:    #2af598;
+      --yellow:   #ffa500;
+      --text:     #c8d8f0;
+      --text-dim: #4a6080;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin:0; padding:0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Rajdhani', sans-serif;
+      height: 100vh;
+      display: flex;
+      overflow: hidden;
+    }
+
+    /* Sidebar (same as dashboard) */
+    .sidebar {
+      width: 220px;
+      flex-shrink: 0;
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      z-index: 100;
+    }
+    .sidebar::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 219px;
+      width: 1px; height: 100%;
+      background: linear-gradient(180deg, transparent, var(--accent2), var(--accent), transparent);
+      opacity: .4;
+    }
+    .sidebar-logo {
+      padding: 24px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .sidebar-logo-icon {
+      width: 34px; height: 34px;
+      border: 1.5px solid var(--accent);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 12px rgba(0,212,255,.3);
+      color: var(--accent); font-size: 16px;
+    }
+    .sidebar-logo-name { font-family:'Orbitron',monospace; font-size:14px; font-weight:900; letter-spacing:2px; }
+    .sidebar-logo-name span { color: var(--accent); }
+    nav { flex: 1; padding: 20px 0; }
+    .nav-section { padding: 0 16px; margin-bottom: 6px; font-family:'Share Tech Mono',monospace; font-size:9px; color:var(--text-dim); letter-spacing:3px; text-transform:uppercase; }
+    .nav-item { display:flex; align-items:center; gap:10px; padding:10px 20px; color:var(--text-dim); font-size:14px; font-weight:600; cursor:pointer; text-decoration:none; transition:all .2s; border-left:2px solid transparent; }
+    .nav-item:hover { color:var(--text); background:rgba(0,212,255,.05); }
+    .nav-item.active { color:var(--accent); background:rgba(0,212,255,.08); border-left-color:var(--accent); }
+    .nav-item .icon { font-size:16px; width:20px; text-align:center; }
+    .nav-badge { margin-left:auto; background:var(--accent3); color:#fff; font-family:'Share Tech Mono',monospace; font-size:9px; padding:2px 6px; border-radius:4px; }
+    .sidebar-footer { padding:16px 20px; border-top:1px solid var(--border); }
+    .user-chip { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+    .user-avatar { width:32px; height:32px; background:linear-gradient(135deg,var(--accent2),var(--accent)); border-radius:8px; display:flex; align-items:center; justify-content:center; font-family:'Orbitron',monospace; font-size:12px; font-weight:700; color:#fff; }
+    .user-info { flex:1; }
+    .user-name { font-size:13px; font-weight:700; color:var(--text); }
+    .user-role { font-family:'Share Tech Mono',monospace; font-size:10px; color:var(--text-dim); }
+    .btn-logout { width:100%; background:transparent; border:1px solid var(--border); border-radius:6px; padding:8px; color:var(--text-dim); font-family:'Share Tech Mono',monospace; font-size:11px; letter-spacing:1px; cursor:pointer; transition:all .2s; }
+    .btn-logout:hover { border-color:var(--accent3); color:var(--accent3); }
+
+    /* ─── Builder layout ─── */
+    .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+    .topbar {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(2,4,9,.8);
+      backdrop-filter: blur(8px);
+      flex-shrink: 0;
+    }
+    .topbar-left { display:flex; align-items:center; gap:16px; }
+    .topbar-title { font-family:'Orbitron',monospace; font-size:14px; font-weight:700; color:var(--text); }
+    .topbar-breadcrumb { font-family:'Share Tech Mono',monospace; font-size:11px; color:var(--text-dim); }
+    .topbar-breadcrumb a { color:var(--text-dim); text-decoration:none; }
+    .topbar-breadcrumb a:hover { color:var(--accent); }
+    .topbar-right { display:flex; align-items:center; gap:10px; }
+    .btn-sm { padding:7px 14px; border-radius:6px; font-family:'Share Tech Mono',monospace; font-size:11px; cursor:pointer; transition:all .2s; letter-spacing:1px; border:1px solid; }
+    .btn-outline { background:transparent; border-color:var(--border); color:var(--text-dim); }
+    .btn-outline:hover { border-color:var(--accent); color:var(--accent); }
+    .btn-primary { background:linear-gradient(135deg,var(--accent2),var(--accent)); border-color:transparent; color:#fff; font-weight:700; }
+    .btn-primary:hover { box-shadow:0 4px 15px rgba(0,212,255,.3); transform:translateY(-1px); }
+
+    /* ─── Split pane ─── */
+    .builder-body { flex: 1; display: flex; overflow: hidden; }
+
+    /* Canvas (fake node graph) */
+    .canvas {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 30% 50%, rgba(123,47,255,.05) 0%, transparent 50%),
+        radial-gradient(circle at 70% 30%, rgba(0,212,255,.05) 0%, transparent 50%),
+        var(--bg);
+    }
+    .canvas::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(0,212,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,212,255,.035) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    /* Fake nodes */
+    .node {
+      position: absolute;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0;
+      min-width: 160px;
+      cursor: grab;
+      transition: box-shadow .2s, border-color .2s;
+      user-select: none;
+    }
+    .node:hover { border-color: var(--accent); box-shadow: 0 0 15px rgba(0,212,255,.15); }
+    .node.selected { border-color: var(--accent2); box-shadow: 0 0 20px rgba(123,47,255,.3); }
+    .node-header {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 8px;
+      border-radius: 10px 10px 0 0;
+    }
+    .node-type-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .node-header-title { font-family:'Share Tech Mono',monospace; font-size:11px; font-weight:700; }
+    .node-body { padding: 10px 12px; }
+    .node-port-row { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+    .port { width: 8px; height: 8px; border-radius: 50%; border: 2px solid; flex-shrink: 0; }
+    .port.in { border-color: var(--accent2); background: rgba(123,47,255,.3); }
+    .port.out { border-color: var(--accent); background: rgba(0,212,255,.3); }
+    .port-label { font-family:'Share Tech Mono',monospace; font-size: 10px; color: var(--text-dim); }
+
+    /* SVG edges */
+    .edges-svg {
+      position: absolute; inset: 0;
+      pointer-events: none;
+      width: 100%; height: 100%;
+    }
+    .edge-path { fill: none; stroke-width: 2; opacity: .6; }
+
+    /* Canvas toolbar */
+    .canvas-toolbar {
+      position: absolute;
+      bottom: 16px; left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 4px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 6px 10px;
+    }
+    .ct-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      font-size: 14px;
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      display: flex; align-items:center; justify-content:center;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .ct-btn:hover { background: rgba(0,212,255,.1); color: var(--accent); }
+
+    /* ─── Right panel: Code Validator ─── */
+    .right-panel {
+      width: 420px;
+      flex-shrink: 0;
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      background: var(--panel);
+      overflow: hidden;
+    }
+    .rp-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .rp-title { font-family:'Orbitron',monospace; font-size:12px; font-weight:700; color:var(--accent); letter-spacing:2px; }
+    .rp-badge {
+      margin-left:auto;
+      background: rgba(255,45,107,.1);
+      border: 1px solid rgba(255,45,107,.3);
+      color: var(--accent3);
+      font-family:'Share Tech Mono',monospace;
+      font-size:9px;
+      padding:2px 8px;
+      border-radius:4px;
+      letter-spacing:1px;
+    }
+
+    .rp-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+    }
+    .rp-tab {
+      padding: 10px 20px;
+      font-family:'Share Tech Mono',monospace;
+      font-size:11px;
+      color: var(--text-dim);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all .2s;
+      letter-spacing: 1px;
+    }
+    .rp-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .rp-tab:hover:not(.active) { color: var(--text); }
+
+    .rp-body { flex: 1; overflow-y: auto; padding: 16px; }
+    .rp-body::-webkit-scrollbar { width: 4px; }
+    .rp-body::-webkit-scrollbar-track { background: transparent; }
+    .rp-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+    .field-label {
+      font-family:'Share Tech Mono',monospace;
+      font-size:10px;
+      color: var(--text-dim);
+      letter-spacing:2px;
+      text-transform:uppercase;
+      margin-bottom:8px;
+      display:flex; align-items:center; gap:8px;
+    }
+    .field-label .hint {
+      font-size:9px;
+      background: rgba(0,212,255,.1);
+      border: 1px solid rgba(0,212,255,.2);
+      color: var(--accent);
+      padding:1px 6px;
+      border-radius:4px;
+    }
+
+    #code-input {
+      width: 100%;
+      height: 220px;
+      background: rgba(0,0,0,.4);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      color: var(--green);
+      font-family:'Share Tech Mono',monospace;
+      font-size:12px;
+      line-height:1.6;
+      outline: none;
+      resize: vertical;
+      transition: border-color .2s;
+    }
+    #code-input:focus { border-color: var(--accent); }
+    #code-input::placeholder { color: var(--text-dim); }
+
+    .btn-validate {
+      width: 100%;
+      margin-top: 12px;
+      background: linear-gradient(135deg, #0d3a20, #0a2a40);
+      border: 1px solid rgba(42,245,152,.3);
+      border-radius: 8px;
+      padding: 12px;
+      color: var(--green);
+      font-family:'Orbitron',monospace;
+      font-size:12px;
+      font-weight:700;
+      letter-spacing:3px;
+      cursor: pointer;
+      transition: all .2s;
+      display:flex; align-items:center; justify-content:center; gap:8px;
+    }
+    .btn-validate:hover { border-color: var(--green); box-shadow:0 0 15px rgba(42,245,152,.2); transform:translateY(-1px); }
+    .btn-validate:disabled { opacity:.5; cursor:not-allowed; transform:none; }
+
+    #validate-result {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-family:'Share Tech Mono',monospace;
+      font-size:12px;
+      display: none;
+    }
+    #validate-result.valid { background:rgba(42,245,152,.08); border:1px solid rgba(42,245,152,.25); color:var(--green); }
+    #validate-result.invalid { background:rgba(255,45,107,.08); border:1px solid rgba(255,45,107,.25); color:var(--accent3); }
+    #validate-result.blocked { background:rgba(255,165,0,.08); border:1px solid rgba(255,165,0,.25); color:var(--yellow); }
+
+    .info-box {
+      margin-top: 16px;
+      padding: 12px 14px;
+      background: rgba(0,212,255,.04);
+      border: 1px solid rgba(0,212,255,.12);
+      border-radius: 8px;
+    }
+    .info-box-title {
+      font-family:'Share Tech Mono',monospace;
+      font-size:10px;
+      color: var(--accent);
+      letter-spacing:2px;
+      margin-bottom:8px;
+    }
+    .info-box p {
+      font-size:12px;
+      color: var(--text-dim);
+      line-height:1.6;
+    }
+    .info-box code {
+      background: rgba(0,0,0,.4);
+      padding:1px 5px;
+      border-radius:3px;
+      color: var(--green);
+      font-family:'Share Tech Mono',monospace;
+      font-size:11px;
+    }
+
+    .spinner {
+      width:14px; height:14px;
+      border:2px solid rgba(42,245,152,.3);
+      border-top-color:var(--green);
+      border-radius:50%;
+      animation: spin .7s linear infinite;
+    }
+    @keyframes spin { to { transform:rotate(360deg); } }
+
+    /* Component list */
+    .comp-list { display:flex; flex-direction:column; gap:8px; }
+    .comp-item {
+      padding:10px 12px;
+      background: rgba(0,0,0,.3);
+      border:1px solid var(--border);
+      border-radius:8px;
+      display:flex; align-items:center; gap:10px;
+      cursor:pointer;
+      transition:all .2s;
+    }
+    .comp-item:hover { border-color:var(--accent); background:rgba(0,212,255,.05); }
+    .comp-dot { width:8px;height:8px;border-radius:50%;flex-shrink:0; }
+    .comp-name { font-size:13px; font-weight:600; }
+    .comp-ver { margin-left:auto; font-family:'Share Tech Mono',monospace; font-size:10px; color:var(--text-dim); }
+
+    /* Timing display */
+    .timing { font-family:'Share Tech Mono',monospace; font-size:10px; color:var(--text-dim); margin-top:6px; text-align:right; }
+
+    .dot { width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);animation:blink 2s ease-in-out infinite;display:inline-block; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+  </style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="sidebar-logo-icon">⬡</div>
+    <div class="sidebar-logo-name">Neural<span>Forge</span></div>
+  </div>
+  <nav>
+    <div class="nav-section" style="margin-top:16px;">Workspace</div>
+    <a href="/dashboard" class="nav-item"><span class="icon">◈</span>Dashboard</a>
+    <a href="/builder" class="nav-item active"><span class="icon">⬡</span>Flow Builder</a>
+    <a href="#" class="nav-item"><span class="icon">◎</span>Components<span class="nav-badge">5</span></a>
+    <div class="nav-section" style="margin-top:20px;">Operations</div>
+    <a href="#" class="nav-item"><span class="icon">◷</span>Executions</a>
+    <a href="#" class="nav-item"><span class="icon">◉</span>Monitoring</a>
+    <a href="#" class="nav-item"><span class="icon">⬟</span>API Keys</a>
+    <div class="nav-section" style="margin-top:20px;">System</div>
+    <a href="#" class="nav-item"><span class="icon">◌</span>Settings</a>
+    <a href="#" class="nav-item"><span class="icon">◻</span>Docs</a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="user-chip">
+      <div class="user-avatar">{{ user[0]|upper }}</div>
+      <div class="user-info">
+        <div class="user-name">{{ user }}</div>
+        <div class="user-role">operator</div>
+      </div>
+    </div>
+    <button class="btn-logout" onclick="window.location='/logout'">[ disconnect ]</button>
+  </div>
+</aside>
+
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-breadcrumb"><a href="/dashboard">Dashboard</a> / <span style="color:var(--text)">Flow Builder</span></div>
+    </div>
+    <div class="topbar-right">
+      <button class="btn-sm btn-outline">Save Draft</button>
+      <button class="btn-sm btn-primary">Deploy Flow</button>
+    </div>
+  </div>
+
+  <div class="builder-body">
+
+    <!-- Canvas -->
+    <div class="canvas">
+      <svg class="edges-svg">
+        <defs>
+          <marker id="arrow" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L6,3 z" fill="rgba(0,212,255,.5)"/>
+          </marker>
+          <marker id="arrow2" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L6,3 z" fill="rgba(123,47,255,.5)"/>
+          </marker>
+        </defs>
+        <!-- Edges -->
+        <path class="edge-path" stroke="rgba(0,212,255,.4)" d="M 280,148 C 360,148 380,170 440,170" marker-end="url(#arrow)"/>
+        <path class="edge-path" stroke="rgba(0,212,255,.4)" d="M 280,165 C 360,165 380,260 440,260" marker-end="url(#arrow)"/>
+        <path class="edge-path" stroke="rgba(123,47,255,.5)" d="M 620,195 C 700,195 720,148 780,148" marker-end="url(#arrow2)"/>
+        <path class="edge-path" stroke="rgba(123,47,255,.5)" d="M 620,280 C 700,280 720,280 780,280" marker-end="url(#arrow2)"/>
+        <path class="edge-path" stroke="rgba(42,245,152,.4)" d="M 960,155 C 1030,155 1040,220 1100,220" marker-end="url(#arrow)"/>
+      </svg>
+
+      <!-- Node: Prompt Template -->
+      <div class="node" style="left:80px;top:100px;">
+        <div class="node-header" style="background:rgba(0,212,255,.08);">
+          <div class="node-type-dot" style="background:var(--accent);"></div>
+          <div class="node-header-title" style="color:var(--accent);">PromptTemplate</div>
+        </div>
+        <div class="node-body">
+          <div class="node-port-row"><div class="port out"></div><div class="port-label">prompt_out</div></div>
+          <div class="node-port-row"><div class="port out"></div><div class="port-label">vars_out</div></div>
+        </div>
+      </div>
+
+      <!-- Node: LLM -->
+      <div class="node selected" style="left:440px;top:120px;">
+        <div class="node-header" style="background:rgba(123,47,255,.12);">
+          <div class="node-type-dot" style="background:var(--accent2);"></div>
+          <div class="node-header-title" style="color:var(--accent2);">LLM (GPT-4)</div>
+        </div>
+        <div class="node-body">
+          <div class="node-port-row"><div class="port in"></div><div class="port-label">prompt_in</div></div>
+          <div class="node-port-row"><div class="port in"></div><div class="port-label">context_in</div></div>
+          <div class="node-port-row"><div class="port out"></div><div class="port-label">response_out</div></div>
+        </div>
+      </div>
+
+      <!-- Node: VectorStore -->
+      <div class="node" style="left:440px;top:240px;">
+        <div class="node-header" style="background:rgba(255,165,0,.08);">
+          <div class="node-type-dot" style="background:var(--yellow);"></div>
+          <div class="node-header-title" style="color:var(--yellow);">VectorStore</div>
+        </div>
+        <div class="node-body">
+          <div class="node-port-row"><div class="port in"></div><div class="port-label">query_in</div></div>
+          <div class="node-port-row"><div class="port out"></div><div class="port-label">docs_out</div></div>
+        </div>
+      </div>
+
+      <!-- Node: CustomTool -->
+      <div class="node" style="left:780px;top:105px;">
+        <div class="node-header" style="background:rgba(255,45,107,.08);">
+          <div class="node-type-dot" style="background:var(--accent3);"></div>
+          <div class="node-header-title" style="color:var(--accent3);">CustomTool</div>
+        </div>
+        <div class="node-body">
+          <div class="node-port-row"><div class="port in"></div><div class="port-label">text_in</div></div>
+          <div class="node-port-row"><div class="port out"></div><div class="port-label">result_out</div></div>
+        </div>
+      </div>
+
+      <!-- Node: Memory -->
+      <div class="node" style="left:780px;top:240px;">
+        <div class="node-header" style="background:rgba(42,245,152,.06);">
+          <div class="node-type-dot" style="background:var(--green);"></div>
+          <div class="node-header-title" style="color:var(--green);">ConvMemory</div>
+        </div>
+        <div class="node-body">
+          <div class="node-port-row"><div class="port in"></div><div class="port-label">history_in</div></div>
+          <div class="node-port-row"><div class="port out"></div><div class="port-label">memory_out</div></div>
+        </div>
+      </div>
+
+      <!-- Node: Output -->
+      <div class="node" style="left:1100px;top:190px;">
+        <div class="node-header" style="background:rgba(0,212,255,.06);">
+          <div class="node-type-dot" style="background:var(--accent);"></div>
+          <div class="node-header-title" style="color:var(--accent);">ChatOutput</div>
+        </div>
+        <div class="node-body">
+          <div class="node-port-row"><div class="port in"></div><div class="port-label">message_in</div></div>
+        </div>
+      </div>
+
+      <div class="canvas-toolbar">
+        <button class="ct-btn" title="Zoom In">＋</button>
+        <button class="ct-btn" title="Zoom Out">－</button>
+        <button class="ct-btn" title="Fit">⊡</button>
+        <button class="ct-btn" title="Grid">⊞</button>
+        <button class="ct-btn" title="Pan">✥</button>
+      </div>
+    </div>
+
+    <!-- Right Panel -->
+    <div class="right-panel">
+      <div class="rp-header">
+        <span style="color:var(--accent3); font-size:16px;">⬡</span>
+        <span class="rp-title">Tool Validator</span>
+        <span class="rp-badge">BETA</span>
+      </div>
+
+      <div class="rp-tabs">
+        <div class="rp-tab active" onclick="showTab('validate',this)">Validate Code</div>
+        <div class="rp-tab" onclick="showTab('components',this)">Components</div>
+      </div>
+
+      <div class="rp-body" id="tab-validate">
+        <div style="margin-bottom:16px;">
+          <div class="field-label">
+            Component Source Code
+            <span class="hint">Python 3.x</span>
+          </div>
+          <textarea id="code-input" placeholder="# Paste your custom component code here
+"></textarea>
+        </div>
+
+        <button class="btn-validate" id="validate-btn" onclick="validateCode()">
+          <span id="btn-icon">▶</span>
+          <span id="btn-text">RUN VALIDATION</span>
+        </button>
+
+        <div id="validate-result"></div>
+        <div class="timing" id="timing-display" style="display:none;"></div>
+
+      </div>
+
+      <div class="rp-body" id="tab-components" style="display:none;">
+        <div class="field-label">Available Components</div>
+        <div class="comp-list">
+          <div class="comp-item"><div class="comp-dot" style="background:var(--accent2);"></div><div class="comp-name">LLM</div><div class="comp-ver">v1.2.9</div></div>
+          <div class="comp-item"><div class="comp-dot" style="background:var(--yellow);"></div><div class="comp-name">VectorStore</div><div class="comp-ver">v1.2.9</div></div>
+          <div class="comp-item"><div class="comp-dot" style="background:var(--accent3);"></div><div class="comp-name">CustomTool</div><div class="comp-ver">v1.2.9</div></div>
+          <div class="comp-item"><div class="comp-dot" style="background:var(--accent);"></div><div class="comp-name">PromptTemplate</div><div class="comp-ver">v1.2.9</div></div>
+          <div class="comp-item"><div class="comp-dot" style="background:var(--green);"></div><div class="comp-name">TextSplitter</div><div class="comp-ver">v1.2.9</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showTab(name, el) {
+  document.querySelectorAll('.rp-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('tab-validate').style.display = name === 'validate' ? '' : 'none';
+  document.getElementById('tab-components').style.display = name === 'components' ? '' : 'none';
+}
+
+async function validateCode() {
+  const code = document.getElementById('code-input').value.trim();
+  if (!code) return;
+
+  const btn = document.getElementById('validate-btn');
+  const result = document.getElementById('validate-result');
+  const timing = document.getElementById('timing-display');
+
+  btn.disabled = true;
+  document.getElementById('btn-icon').innerHTML = '<div class="spinner"></div>';
+  document.getElementById('btn-text').textContent = 'VALIDATING...';
+  result.style.display = 'none';
+  timing.style.display = 'none';
+
+  const t0 = performance.now();
+
+  try {
+    const resp = await fetch('/api/v1/validate/code', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code })
+    });
+
+    const elapsed = ((performance.now() - t0) / 1000).toFixed(3);
+    const data = await resp.json();
+
+    result.style.display = 'block';
+    timing.style.display = 'block';
+    timing.textContent = `⟳ Response time: ${elapsed}s`;
+
+    if (resp.status === 403) {
+      result.className = 'blocked';
+      result.innerHTML = `⚠ BLOCKED: ${data.error || 'Restricted operation detected'}`;
+    } else if (data.valid === true) {
+      result.className = 'valid';
+      result.innerHTML = `✓ VALID — Component passed validation`;
+    } else {
+      result.className = 'invalid';
+      result.innerHTML = `✗ INVALID — ${data.error || 'Validation failed'}`;
+    }
+  } catch(e) {
+    result.style.display = 'block';
+    result.className = 'invalid';
+    result.innerHTML = `✗ Network error: ${e.message}`;
+  }
+
+  btn.disabled = false;
+  document.getElementById('btn-icon').textContent = '▶';
+  document.getElementById('btn-text').textContent = 'RUN VALIDATION';
+}
+
+// Allow Ctrl+Enter to submit
+document.getElementById('code-input').addEventListener('keydown', e => {
+  if (e.ctrlKey && e.key === 'Enter') validateCode();
+});
+</script>
+
+</body>
+</html>

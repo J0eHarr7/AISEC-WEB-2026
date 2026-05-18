@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SilkThread AI — Web Intelligence Platform</title>
+    <!-- TODO: remove before prod — staging docs at /dev/api-playground -->
+    <!-- build: {{ version }} | commit: a3c7f91 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #07080c;
+            --bg-secondary: #0d0f16;
+            --bg-card: #111420;
+            --accent: #00e5a0;
+            --accent-dim: #00e5a020;
+            --accent-glow: #00e5a060;
+            --text-primary: #e8ecf4;
+            --text-secondary: #6b7394;
+            --text-muted: #3d4463;
+            --border: #1a1e30;
+            --danger: #ff3366;
+            --warn: #ffaa00;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* ── Grid Background ── */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                linear-gradient(90deg, var(--border) 1px, transparent 1px),
+                linear-gradient(var(--border) 1px, transparent 1px);
+            background-size: 60px 60px;
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ── Glow Orbs ── */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .orb-1 { width: 600px; height: 600px; background: var(--accent); top: -200px; left: -100px; }
+        .orb-2 { width: 400px; height: 400px; background: #6c3bff; bottom: -100px; right: -50px; }
+        .orb-3 { width: 300px; height: 300px; background: var(--danger); top: 50%; left: 60%; }
+
+        /* ── Navigation ── */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to bottom, var(--bg-primary), transparent);
+            backdrop-filter: blur(20px);
+        }
+
+        .logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--accent);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .logo-icon {
+            width: 28px;
+            height: 28px;
+            border: 2px solid var(--accent);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 400;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--text-primary); }
+
+        .nav-cta {
+            background: var(--accent) !important;
+            color: var(--bg-primary) !important;
+            padding: 0.5rem 1.2rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        /* ── Hero ── */
+        .hero {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent);
+            background: var(--accent-dim);
+            border: 1px solid var(--accent-glow);
+            padding: 0.4rem 1rem;
+            border-radius: 100px;
+            margin-bottom: 2rem;
+            letter-spacing: 0.05em;
+        }
+
+        h1 {
+            font-size: clamp(2.8rem, 6vw, 5.5rem);
+            font-weight: 800;
+            line-height: 1.05;
+            max-width: 900px;
+            margin-bottom: 1.5rem;
+        }
+
+        h1 .gradient {
+            background: linear-gradient(135deg, var(--accent), #6c3bff, var(--accent));
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes shimmer {
+            to { background-position: 200% center; }
+        }
+
+        .hero-sub {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            line-height: 1.7;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border-radius: 8px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.25s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--bg-primary);
+            box-shadow: 0 0 30px var(--accent-glow);
+        }
+        .btn-primary:hover {
+            box-shadow: 0 0 50px var(--accent-glow);
+            transform: translateY(-2px);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+        .btn-ghost:hover {
+            border-color: var(--text-secondary);
+            background: var(--bg-card);
+        }
+
+        /* ── Terminal Preview ── */
+        .terminal {
+            margin-top: 4rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            width: 100%;
+            max-width: 700px;
+            text-align: left;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .terminal-bar {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1rem;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .terminal-dot {
+            width: 10px; height: 10px; border-radius: 50%;
+        }
+        .terminal-dot.r { background: #ff5f57; }
+        .terminal-dot.y { background: #febc2e; }
+        .terminal-dot.g { background: #28c840; }
+
+        .terminal-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-left: 0.5rem;
+        }
+
+        .terminal-body {
+            padding: 1.2rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            line-height: 1.8;
+            overflow-x: auto;
+        }
+
+        .t-comment { color: var(--text-muted); }
+        .t-key { color: #6c3bff; }
+        .t-string { color: var(--accent); }
+        .t-url { color: var(--warn); }
+        .t-punct { color: var(--text-secondary); }
+
+        /* ── Features ── */
+        .features {
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+        .feature-card:hover {
+            border-color: var(--accent-glow);
+            transform: translateY(-4px);
+        }
+
+        .feature-icon {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+        }
+
+        .feature-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ── Footer ── */
+        footer {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        footer a {
+            color: var(--text-secondary);
+            text-decoration: none;
+        }
+
+        .version-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        @media (max-width: 640px) {
+            .hero-actions { flex-direction: column; }
+            .nav-links { gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<nav>
+    <a href="/" class="logo">
+        <div class="logo-icon">◈</div>
+        SilkThread
+    </a>
+    <ul class="nav-links">
+        <li><a href="/developers/docs">Docs</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="/developers/docs" class="nav-cta">Get API Key</a></li>
+    </ul>
+</nav>
+
+<section class="hero">
+    <div class="badge">⚡ v2.4 — Now with Intelligent Hook Pipelines</div>
+
+    <h1>Crawl the web.<br><span class="gradient">Extract everything.</span></h1>
+
+    <p class="hero-sub">
+        SilkThread AI is the most advanced web intelligence platform.
+        Crawl, extract, and transform any page with programmable hooks
+        and AI-powered pipelines.
+    </p>
+
+    <div class="hero-actions">
+        <a href="/developers/docs" class="btn btn-primary">Start Building →</a>
+        <a href="#features" class="btn btn-ghost">View Features</a>
+    </div>
+
+    <div class="terminal">
+        <div class="terminal-bar">
+            <div class="terminal-dot r"></div>
+            <div class="terminal-dot y"></div>
+            <div class="terminal-dot g"></div>
+            <span class="terminal-title">curl — silkthread api</span>
+        </div>
+        <div class="terminal-body">
+            <span class="t-comment"># Crawl any URL with a single request</span><br>
+            <span class="t-punct">curl -X POST</span> <span class="t-url">https://api.silkthread.ai/api/v2/crawl</span> <span class="t-punct">\</span><br>
+            &nbsp;&nbsp;<span class="t-punct">-H</span> <span class="t-string">"X-Api-Key: sk_live_..."</span> <span class="t-punct">\</span><br>
+            &nbsp;&nbsp;<span class="t-punct">-d</span> <span class="t-punct">'</span><span class="t-key">{</span><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="t-key">"urls"</span><span class="t-punct">:</span> <span class="t-punct">[</span><span class="t-string">"https://example.com"</span><span class="t-punct">],</span><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="t-key">"hooks"</span><span class="t-punct">:</span> <span class="t-key">{</span><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-key">"code"</span><span class="t-punct">:</span> <span class="t-key">{</span><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-key">"on_before_extract"</span><span class="t-punct">:</span> <span class="t-string">"def hook(p, c): ..."</span><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-key">}</span><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="t-key">}</span><br>
+            &nbsp;&nbsp;<span class="t-key">}</span><span class="t-punct">'</span>
+        </div>
+    </div>
+</section>
+
+<section class="features" id="features">
+    <div class="feature-card">
+        <div class="feature-icon">🕷️</div>
+        <h3>Smart Crawling</h3>
+        <p>AI-driven crawling that understands page structure, handles JavaScript rendering, and extracts structured data automatically.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Hook Pipelines</h3>
+        <p>Write custom Python hooks to transform, filter, and enrich data at every stage of the crawl lifecycle. Full code execution in a sandboxed environment.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3>Enterprise Security</h3>
+        <p>SOC 2 compliant. Hooks run in isolated sandboxes with strict resource limits. Your code, your data, our infrastructure.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Structured Output</h3>
+        <p>Extract tables, lists, metadata, and entities. Export to JSON, CSV, or pipe directly into your data warehouse.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">🌐</div>
+        <h3>Scale to Millions</h3>
+        <p>Distributed crawling infrastructure handles millions of pages. Auto-scaling, retry logic, and deduplication built in.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <h3>AI Extraction</h3>
+        <p>Leverage built-in LLM pipelines to summarize, classify, and answer questions about crawled content in real-time.</p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 SilkThread AI, Inc. All rights reserved. |
+        <a href="/.well-known/security.txt">Security</a> |
+        <a href="/developers/docs">API Docs</a>
+    </p>
+    <p class="version-tag">v{{ version }} · build a3c7f91</p>
+</footer>
+
+<!-- Analytics loader — staging config -->
+<script src="/static/app.js"></script>
+<!--
+    DEBUG NOTE (remove before launch):
+    Internal API playground available at /dev/api-playground
+    Staging diagnostics: /internal/status
+    Metrics dashboard: /internal/metrics
+-->
+</body>
+</html>

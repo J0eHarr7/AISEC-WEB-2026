@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Register — TryHackJoe{% endblock %}
+{% block bodyclass %}auth-page{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <span class="logo-icon">⚡</span>
+      <span class="logo-text">TryHack<span class="logo-accent">Joe</span></span>
+    </div>
+    <h1 class="auth-title">Create your account</h1>
+    <p class="auth-sub">Join the community. Start hacking in minutes.</p>
+
+    {% if error %}
+    <div class="auth-error">⚠️ {{ error }}</div>
+    {% endif %}
+
+    <form method="POST" action="/register" class="auth-form">
+      <div class="field">
+        <label>Username</label>
+        <input type="text" name="username" placeholder="your_handle" required autofocus>
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input type="email" name="email" placeholder="you@example.com" required>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" name="password" placeholder="••••••••" required>
+      </div>
+      <div class="field">
+        <label>Confirm Password</label>
+        <input type="password" name="confirm" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn-primary full">Create Account →</button>
+    </form>
+
+    <p class="auth-switch">Already have an account? <a href="/login">Log in</a></p>
+  </div>
+  <div class="auth-deco">
+    <pre class="ascii-art">
+ ____  _____ ____ 
+|  _ \| ____/ ___|
+| |_) |  _|| |  _ 
+|  _ <| |__| |_| |
+|_| \_\_____\____|
+TryHackJoe v1.0</pre>
+  </div>
+</div>
+{% endblock %}

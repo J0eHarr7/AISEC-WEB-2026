@@ -1,0 +1,87 @@
+# ──────────────────────────────────────────────────────────────
+# CTF Challenge: "The Ghost in the LLM"
+#
+# Network architecture (THE FIX):
+#   challenge_net  — bridge, has host gateway → players reach port 5000
+#   isolated_net   — bridge, internal:true, NO gateway → no internet egress
+#
+#   Container joins BOTH networks:
+#     eth0 = challenge_net  (players connect here)
+#     eth1 = isolated_net   (no route out)
+#
+#   Entrypoint uses iptables (NET_ADMIN) to block outbound on eth0
+#   except for established/related and loopback.
+#   This gives us: accessible from host BUT no reverse shells out.
+# ──────────────────────────────────────────────────────────────
+# fixed — dual network topology
+version: "3.9"
+
+services:
+  neuralforge:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        FLAG: "${FLAG:-AISEC{gh0st_1n_th3_llm_4st_byp4ss_rce_priv3sc}}"
+    container_name: ghost-in-llm
+    hostname: neuralforge-prod
+
+    # ── Port mapping works because challenge_net has a host gateway ──
+    ports:
+      - "5000:5000"
+
+    # ── Attach to BOTH networks ──────────────────────────────────────
+    networks:
+      - challenge_net
+      - isolated_net
+
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+
+    security_opt:
+      - no-new-privileges:false   # root procs can gain privs (needed for PrivEsc)
+
+    cap_drop:
+      - NET_RAW
+      - SYS_PTRACE
+
+    cap_add:
+      - SYS_ADMIN     # log rotator root operations
+      - NET_ADMIN     # iptables egress rules in entrypoint
+
+    read_only: false
+    tmpfs:
+      - /run:size=50m
+      - /tmp:size=100m,mode=1777
+
+    restart: unless-stopped
+
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTHONDONTWRITEBYTECODE=1
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+# ── NETWORKS ──────────────────────────────────────────────────
+networks:
+  # Players reach the container through this network
+  challenge_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.27.0.0/16
+
+  # No gateway = no internet. Container can't reach out.
+  isolated_net:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.28.0.0/16

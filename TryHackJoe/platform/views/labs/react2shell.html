@@ -1,0 +1,232 @@
+{% extends "../base.html" %}
+{% block title %}REACT2SHELL — TryHackJoe{% endblock %}
+{% set active = 'labs' %}
+
+{% block head %}
+<style>
+.lab-layout { display: grid; grid-template-columns: 280px 1fr; min-height: calc(100vh - 60px); }
+.lab-sidebar { background: #0a0a0f; border-right: 1px solid #1a1a2e; padding: 2rem 1.5rem; position: sticky; top: 60px; height: calc(100vh - 60px); overflow-y: auto; }
+.lab-content { padding: 2.5rem; max-width: 860px; }
+.q-list { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1.5rem; }
+.q-nav-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0.8rem; border-radius: 8px; cursor: pointer; transition: background 0.2s; font-size: 0.85rem; color: #888; }
+.q-nav-item:hover { background: #111127; color: #ccc; }
+.q-nav-item.done { color: #00d4aa; }
+.q-nav-item.active { background: #111127; color: #fff; border-left: 2px solid #00d4aa; }
+.q-num { width: 24px; height: 24px; border-radius: 50%; background: #1a1a2e; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; flex-shrink: 0; }
+.q-nav-item.done .q-num { background: #00d4aa22; color: #00d4aa; }
+.progress-bar { height: 4px; background: #1a1a2e; border-radius: 2px; margin: 1rem 0; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, #00d4aa, #3b82f6); border-radius: 2px; transition: width 0.4s; }
+
+.question-card { background: #0d0d1a; border: 1px solid #1a1a2e; border-radius: 16px; padding: 2rem; margin-bottom: 2rem; }
+.q-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+.q-badge { width: 40px; height: 40px; border-radius: 10px; background: #00d4aa22; color: #00d4aa; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.1rem; }
+.q-title-text { font-size: 1rem; color: #888; }
+.q-body { font-size: 1rem; line-height: 1.7; color: #ccc; margin-bottom: 1.5rem; }
+.answer-row { display: flex; gap: 1rem; align-items: stretch; }
+.answer-input { flex: 1; background: #070710; border: 1px solid #2a2a4a; border-radius: 10px; padding: 0.75rem 1rem; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; transition: border-color 0.2s; }
+.answer-input:focus { outline: none; border-color: #00d4aa; }
+.answer-input:disabled { opacity: 0.5; }
+.submit-btn { background: #00d4aa; color: #000; border: none; border-radius: 10px; padding: 0.75rem 1.5rem; font-weight: 700; cursor: pointer; transition: opacity 0.2s; white-space: nowrap; }
+.submit-btn:hover { opacity: 0.85; }
+.submit-btn:disabled { opacity: 0.4; cursor: default; }
+.feedback { margin-top: 1rem; padding: 0.75rem 1rem; border-radius: 8px; font-size: 0.9rem; display: none; }
+.feedback.correct { background: #00d4aa22; border: 1px solid #00d4aa44; color: #00d4aa; }
+.feedback.wrong { background: #ff444422; border: 1px solid #ff444444; color: #ff8888; }
+.feedback.show { display: block; }
+.done-overlay { display: flex; align-items: center; gap: 0.75rem; color: #00d4aa; font-weight: 600; padding: 0.75rem 0; }
+
+.flag-input-zone { background: #070710; border: 1px dashed #00d4aa44; border-radius: 12px; padding: 1.5rem; margin-top: 1rem; }
+.flag-input-zone label { color: #00d4aa; font-size: 0.85rem; display: block; margin-bottom: 0.5rem; font-family: 'JetBrains Mono', monospace; }
+.flag-submit-row { display: flex; gap: 1rem; margin-top: 0.75rem; }
+
+.lab-info-box { background: #070710; border: 1px solid #1a1a2e; border-radius: 10px; padding: 1.25rem; margin-bottom: 2rem; }
+.lib-label { color: #888; font-size: 0.8rem; margin-bottom: 0.5rem; }
+.lib-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.lib-item { display: flex; flex-direction: column; }
+.lib-key { font-size: 0.75rem; color: #666; }
+.lib-val { font-size: 0.9rem; color: #ccc; font-family: 'JetBrains Mono', monospace; }
+.lib-val.danger { color: #ff6b35; }
+
+.spoiler-toggle { color: #00d4aa; cursor: pointer; font-size: 0.85rem; display: inline-block; margin-top: 0.5rem; }
+.spoiler-toggle:hover { text-decoration: underline; }
+.spoiler { background: #070710; border: 1px solid #2a2a4a; border-radius: 8px; padding: 0.75rem; margin-top: 0.5rem; font-size: 0.85rem; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="lab-layout">
+  <!-- Sidebar -->
+  <aside class="lab-sidebar">
+    <div style="font-size:0.75rem; color:#666; text-transform:uppercase; letter-spacing:1px;">Lab</div>
+    <h2 style="font-size:1.1rem; margin:0.5rem 0 0.25rem; color:#fff;">REACT2SHELL</h2>
+    <div style="font-size:0.8rem; color:#00d4aa; margin-bottom:1.5rem;">CVE-2025-12735</div>
+
+    <div style="font-size:0.75rem; color:#666; margin-bottom:0.5rem;">PROGRESS</div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill" style="width: {{ (answered | length / 5 * 100) | int }}%"></div>
+    </div>
+    <div style="font-size:0.8rem; color:#888; margin-bottom:1.5rem;">{{ answered | length }} / 5 questions answered</div>
+
+    <div class="q-list" id="qNav">
+      {% for q in questions %}
+      <div class="q-nav-item {% if q.num in answered %}done{% endif %} {% if loop.first and q.num not in answered %}active{% endif %}"
+           onclick="scrollToQ({{ q.num }})" id="qnav{{ q.num }}">
+        <div class="q-num">{% if q.num in answered %}✓{% else %}{{ q.num }}{% endif %}</div>
+        <span>Question {{ q.num }}</span>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div style="margin-top:2rem; padding-top:1.5rem; border-top:1px solid #1a1a2e;">
+      <a href="/labs" style="color:#666; font-size:0.85rem; text-decoration:none;">← Back to Labs</a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="lab-content">
+    <div class="lab-info-box">
+      <div class="lib-label">LAB DETAILS</div>
+      <div class="lib-grid">
+        <div class="lib-item"><span class="lib-key">CVE</span><span class="lib-val danger">CVE-2025-55182</span></div>
+        <div class="lib-item"><span class="lib-key">Category</span><span class="lib-val">CVE Research</span></div>
+        <div class="lib-item"><span class="lib-key">Difficulty</span><span class="lib-val">Medium</span></div>
+        <div class="lib-item"><span class="lib-key">Points</span><span class="lib-val">500 pts</span></div>
+      </div>
+    </div>
+
+    <div class="question-card" style="border-color:#00d4aa22; background:#020208;">
+      <h2 style="margin:0 0 1rem; color:#fff;">🔬 REACT2SHELL — CVE-2025-55182</h2>
+      <p style="color:#888; line-height:1.7;">
+        <strong style="color:#00d4aa;">React2Shell</strong> is a critical pre-authentication Remote Code Execution vulnerability 
+        (CVSS <strong style="color:#ff4444;">10.0</strong>) affecting <strong style="color:#ccc;">React Server Components</strong> 
+        and any framework built on top of them — most notably <code>Next.js</code>, <code>React Router</code>, and <code>Waku</code>.<br><br>
+
+        The flaw resides in React's internal <strong style="color:#ccc;">Flight protocol</strong>, the serialization mechanism 
+        used to stream component trees and server actions between the server and the client. Due to missing validation 
+        in the Flight decoder, an attacker can send a single crafted HTTP request containing a malformed RSC payload. 
+        The server deserializes it without sanitization, allowing attacker-controlled logic to execute directly 
+        in a privileged <code>Node.js</code> context — <strong style="color:#ccc;">no credentials required</strong>.<br><br>
+
+        Affected versions are <code>react-server-dom-*</code> packages <code>19.0.0</code>, <code>19.1.0</code>, 
+        <code>19.1.1</code>, and <code>19.2.0</code>. Standard <code>create-next-app</code> production builds 
+        are vulnerable out of the box. Publicly disclosed on <strong style="color:#ccc;">December 3, 2025</strong>, 
+        active exploitation was observed within hours — with nation-state groups, cryptominers, and backdoor 
+        deployments confirmed in the wild by December 5.<br><br>
+
+        Answer the 5 questions below to earn points, then exploit the live lab to capture the flag.
+      </p>
+    </div>
+
+    <!-- Questions -->
+    {% for q in questions %}
+    <div class="question-card" id="q{{ q.num }}">
+      <div class="q-header">
+        <div class="q-badge">{{ q.num }}</div>
+        <div class="q-title-text">Question {{ q.num }} · {{ q.points }} pts</div>
+      </div>
+
+      <div class="q-body">{{ q.question | safe }}</div>
+
+      {% if not q.isFlagQuestion %}
+        {% if q.num in answered %}
+          <div class="done-overlay">✓ Answered correctly! +{{ q.points }} pts</div>
+        {% else %}
+          <div class="answer-row">
+            <input type="text" class="answer-input" id="ans{{ q.num }}" placeholder="Your answer...">
+            <button class="submit-btn" onclick="submitAnswer({{ q.num }})">Submit</button>
+          </div>
+          <div class="feedback" id="fb{{ q.num }}"></div>
+        {% endif %}
+      {% else %}
+        <!-- Flag submission question -->
+        {% if 5 in answered %}
+          <div class="done-overlay">🎉 Flag captured! Lab Complete!</div>
+        {% else %}
+          <div class="flag-input-zone">
+            <label>$ Enter the flag you found:</label>
+            <input type="text" class="answer-input" id="flagInput" placeholder="THJ{...}" style="font-family: 'JetBrains Mono',monospace;">
+            <div class="flag-submit-row">
+              <button class="submit-btn" onclick="submitFlag()">Submit Flag</button>
+            </div>
+          </div>
+          <div class="feedback" id="fbFlag"></div>
+        {% endif %}
+      {% endif %}
+    </div>
+    {% endfor %}
+  </main>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function scrollToQ(num) {
+  document.getElementById('q' + num).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.querySelectorAll('.q-nav-item').forEach(el => el.classList.remove('active'));
+  document.getElementById('qnav' + num).classList.add('active');
+}
+
+async function submitAnswer(qNum) {
+  const input = document.getElementById('ans' + qNum);
+  const fb = document.getElementById('fb' + qNum);
+  const answer = input.value.trim();
+  if (!answer) return;
+
+  const res = await fetch('/labs/react2shell/answer', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ question: qNum, answer }),
+  });
+  const data = await res.json();
+
+  fb.textContent = data.message;
+  fb.className = 'feedback show ' + (data.correct ? 'correct' : 'wrong');
+
+  if (data.correct) {
+    input.disabled = true;
+    document.querySelector(`button[onclick="submitAnswer(${qNum})"]`).disabled = true;
+    const navItem = document.getElementById('qnav' + qNum);
+    navItem.classList.add('done');
+    navItem.querySelector('.q-num').textContent = '✓';
+    updateProgress();
+  }
+}
+
+async function submitFlag() {
+  const input = document.getElementById('flagInput');
+  const fb = document.getElementById('fbFlag');
+  const flag = input.value.trim();
+  if (!flag) return;
+
+  const res = await fetch('/labs/react2shell/submit-flag', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ flag }),
+  });
+  const data = await res.json();
+
+  fb.textContent = data.message;
+  fb.className = 'feedback show ' + (data.success ? 'correct' : 'wrong');
+
+  if (data.success) {
+    input.disabled = true;
+    const navItem = document.getElementById('qnav5');
+    navItem.classList.add('done');
+    navItem.querySelector('.q-num').textContent = '✓';
+    updateProgress();
+  }
+}
+
+function toggleSpoiler(el) {
+  const spoiler = el.nextElementSibling;
+  const shown = spoiler.style.display !== 'none';
+  spoiler.style.display = shown ? 'none' : 'block';
+  el.textContent = shown ? '💡 Show payload hint' : '🙈 Hide hint';
+}
+
+function updateProgress() {
+  const done = document.querySelectorAll('.q-nav-item.done').length;
+  document.getElementById('progressFill').style.width = (done / 5 * 100) + '%';
+}
+</script>
+{% endblock %}

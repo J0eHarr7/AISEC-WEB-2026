@@ -1,0 +1,28 @@
+{% extends "../base.html" %}
+{% block title %}Profile — TryHackJoe{% endblock %}
+{% set active = 'dashboard' %}
+{% block content %}
+<div class="page-container" style="max-width:600px">
+  <h1>👤 Profile</h1>
+  <div class="question-card" style="margin-top:1.5rem;">
+    <div style="display:flex;align-items:center;gap:1.5rem;margin-bottom:1.5rem;">
+      <div class="avatar-circle" style="width:64px;height:64px;font-size:1.8rem;">{{ user.username[0] | upper }}</div>
+      <div>
+        <div style="font-size:1.3rem;font-weight:700;">{{ user.username }}</div>
+        <div style="color:#666;font-size:0.9rem;">{{ user.email }}</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+      <div style="background:#070710;border:1px solid #1a1a2e;border-radius:10px;padding:1rem;">
+        <div style="color:#666;font-size:0.75rem;">POINTS</div>
+        <div style="font-size:1.5rem;font-weight:700;color:#00d4aa;">{{ user.points or 0 }}</div>
+      </div>
+      <div style="background:#070710;border:1px solid #1a1a2e;border-radius:10px;padding:1rem;">
+        <div style="color:#666;font-size:0.75rem;">MEMBER SINCE</div>
+        <div style="font-size:0.9rem;font-family:'JetBrains Mono',monospace;">2025</div>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:1rem;"><a href="/dashboard" style="color:#666;font-size:0.85rem;">← Dashboard</a></div>
+</div>
+{% endblock %}

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Nobility Archives — Hunter Logs</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h1 class="hero-title">📦 Hunter Intelligence Logs</h1>
+        <p class="hero-subtitle">Classified Field Reports and Tactical Intelligence — Year 12090 A.D.</p>
+        <div class="hero-badges">
+            <span class="badge badge-system">Level: Restricted</span>
+            <span class="badge badge-secure">Access: Guild-Verified</span>
+            <span class="badge badge-cve">Target: The Frontier</span>
+        </div>
+    </div>
+</div>
+
+<main class="container">
+    <div class="page-header">
+        <h1>📑 Restricted Archives</h1>
+        <p class="clearance-badge">⚔️ Hunter Clearance — VERIFIED</p>
+    </div>
+
+    <section class="card">
+        <h2>Operational Intelligence — Frontier Division</h2>
+        <p>The following dossiers contain sensitive data regarding Noble movements and environmental anomalies within the Northern Wastes.</p>
+
+        <div class="archive-entry">
+            <h3>📂 Case File #4471 — The Fortress of Silent Screams</h3>
+            <p><strong>Last Activity:</strong> Autumn, Year 12089. An automated Noble castle has entered "Awake Phase" in the Northern Wastes. The defensive AI is targeting human settlements within a 50-mile radius.</p>
+            <p class="classified-note">⚠️ Deployment Status: Three Hunter teams dispatched. Signal lost upon castle perimeter breach.</p>
+        </div>
+
+        <div class="archive-entry">
+            <h3>📂 Case File #4502 — Subject "D" Observations</h3>
+            <p>Subject D, a dhampir of unknown origin, continues to operate independently of the Guild. His methods are unorthodox, and his presence is often followed by the collapse of localized Noble power structures.</p>
+            <p>Guild analysts have noted that D’s digital identification pulses with a frequency identical to archaic pre-war era encryption. This "Ghost Signature" allows him to traverse automated Frontier checkpoints without triggering alarms.</p>
+            <p class="classified-note">🔍 <strong>Tactical Note:</strong> Do not engage. Subject D is to be observed from a distance only. His strength exceeds all known Guild human parameters.</p>
+        </div>
+
+        <div class="archive-entry">
+            <h3>📂 Log 992 — Ancient Signal Intercepts</h3>
+            <p>Long-range sensors have detected a low-frequency broadcast originating from the ruins of the Capital. The signal is formatted in an ancient Nobility dialect. It is a recurring loop, believed to be a homing beacon for a "Sacred Ancestor" class vessel.</p>
+            <p class="classified-note">🔒 Status: Data is being decrypted. High-priority threat to the Frontier Council.</p>
+        </div>
+    </section>
+
+    <section class="card card-dark">
+        <h2>🔒 Forbidden Dossiers</h2>
+        <p>The following sectors of the Archive remain sealed behind High-Noble Cryptographic Locks. Unauthorized attempts to access these files will result in a terminal lockout.</p>
+        <ul>
+            <li>⚰️ <strong>Lineage of the Sacred Ancestor:</strong> [ACCESS DENIED]</li>
+            <li>🩸 <strong>The Dhampir Progenitor Project:</strong> [DATA CORRUPTED]</li>
+            <li>👑 <strong>Imperial Administration Controls:</strong> [NOBILITY ADMIN CLEARANCE REQUIRED]</li>
+        </ul>
+        <blockquote class="lore-quote">
+            "Knowledge is a weapon. In the wrong hands, it is a death sentence."
+            <br/><em>— High Archivist Malakai</em>
+        </blockquote>
+    </section>
+</main>
+
+
+
+<script th:src="@{/js/app.js}"></script>
+<div th:replace="~{fragments/navbar :: navbarScript}"></div>
+</body>
+</html>
