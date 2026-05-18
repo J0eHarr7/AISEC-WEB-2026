@@ -10,4 +10,4 @@ Author: J0eHarr7
 | TryHackJoe | CVE-2025-12735 | [TryHackJoe/README.md](TryHackJoe/README.md) |
 | Nobility Archives | CVE-2026-29000 | [nobility-archives/README.md](nobility-archives/README.md) |
 
-Each linked file contains the challenge writeup for the corresponding folder.
+At the end, i hope you enjoyed the challenges GG
